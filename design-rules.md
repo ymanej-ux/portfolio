@@ -32,5 +32,13 @@ Ayaw gyud tangtanga ang outline nga walay puli. Gamita ang `:focus-visible` para
 ## 10. Contact: himoang sayon ang pagkontak nimo
 Ang Contact section kinahanglan naay klaro nga imbitasyon ug labing menos duha ka paagi sa pagkontak (email, LinkedIn, GitHub). Kung lisod ka kontakon, dili ka nila kontakon.
 
+## 11. Mobile-first: para sa barato nga phone ug hinay nga data
+- **Tap targets:** ang mga link ug button kinahanglan labing menos `48px` ang taas, ug naay luna tali nila, aron dili masayop og pindot ang thumb.
+- **Images:** i-save sa `.webp` (mas gamay kaysa `.jpg`/`.png`), i-resize sa tinuod nga gidak-on nga ipakita (dili 4000px nga photo para sa 400px nga card), ug isulat ang `width` ug `height`.
+- **Lazy loading:** `loading="lazy"` sa mga image nga ubos sa page, aron dili sila ma-download hangtod duol na ang visitor. Ayaw ibutang sa image sa pinaka-ibabaw.
+- **Bug-at nga effects:** likayi ang `backdrop-filter: blur()` ug dagkong animation sa phone; hinay kini sa barato nga phone.
+- **Hover:** ibutang ang hover effects sulod sa `@media (hover: hover)` kay walay mouse ang phone.
+- **Sukda:** tan-awa ang total page size sa Chrome DevTools → Network tab, ug sulayi ang "Slow 4G" throttling.
+
 ---
 *Dugangi kini nga listahan matag makat-on ka og bag-ong rule.*

@@ -35,6 +35,25 @@
 
 html {
   scroll-behavior: smooth; /* smooth scroll when clicking menu links */
+  -webkit-text-size-adjust: 100%;  /* stop phones from making text bigger on their own when turned sideways */
+  text-size-adjust: 100%;
+}
+
+/* Some people turn off animations in their phone settings (motion sickness, or to save battery). Respect that. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+/* Images (for later): never wider than the screen, and keep their shape */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 body {
@@ -100,10 +119,14 @@ section[id] {
 }
 
 .navbar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;        /* big enough for a thumb to tap (Google suggests 48px) */
+  padding: 0 var(--space-1);
   color: var(--muted);
   font-size: var(--text-sm);
   font-weight: 500;
-  margin-left: var(--space-3);
+  margin-left: var(--space-2);
   transition: color 0.2s;
 }
 
@@ -157,7 +180,10 @@ section[id] {
 
 /* ===== Button ===== */
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;        /* easy to tap with a thumb */
   padding: 0.75rem var(--space-4);
   border: 2px solid var(--accent);
   border-radius: var(--radius);
@@ -244,9 +270,12 @@ section[id] {
   grid-column: 1 / -1;   /* this card stretches across both columns */
 }
 
-.card:hover {
-  transform: translateY(-4px);   /* lifts up a little */
-  border-color: var(--accent);
+/* Only on devices with a real mouse. On phones, "hover" gets stuck after a tap. */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);   /* lifts up a little */
+    border-color: var(--accent);
+  }
 }
 
 .card h3 {
@@ -299,17 +328,51 @@ section[id] {
     padding-bottom: var(--space-4);
   }
 
+  /* Blur is slow on cheap phones and makes scrolling jumpy. Use a solid color instead. */
+  .navbar {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .navbar-inner {
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 0;
+    padding-top: var(--space-1);
+    padding-bottom: 0;
   }
 
   section[id] {
     scroll-margin-top: 110px;   /* the navbar is taller on phones */
   }
 
+  .navbar nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
   .navbar nav a {
-    margin: 0 var(--space-1);
+    margin: 0;
+    padding: 0 var(--space-2);   /* wider tap area, links don't touch each other */
+  }
+
+  .hero {
+    min-height: auto;   /* don't force a tall empty hero on short phone screens */
+    padding: var(--space-5) var(--space-3);
+  }
+
+  /* Buttons fill the width on phones: bigger target, easy for the thumb */
+  .hero-buttons,
+  .contact-links {
+    flex-direction: column;
+    width: 100%;
+    max-width: 20rem;
+  }
+
+  .hero-buttons .button,
+  .contact-links .button {
+    width: 100%;
   }
 
   .cards {
