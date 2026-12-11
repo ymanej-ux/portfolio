@@ -1,4 +1,4 @@
-/* ===== Colors and sizes we reuse everywhere (CSS variables) ===== */
+/* ===== Colors, sizes and spacing we reuse everywhere (CSS variables) ===== */
 :root {
   --bg: #0f172a;          /* dark navy background */
   --bg-light: #1e293b;    /* slightly lighter, for cards */
@@ -6,6 +6,24 @@
   --muted: #94a3b8;       /* softer gray text */
   --accent: #38bdf8;      /* bright blue for highlights */
   --radius: 12px;         /* rounded corners */
+
+  /* Content width: navbar and sections share this, so their edges line up */
+  --content-width: 960px;
+
+  /* Spacing scale (8px steps). Only use these values for margin, padding and gap. */
+  --space-1: 0.5rem;   /*  8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 3rem;     /* 48px */
+  --space-6: 4rem;     /* 64px */
+
+  /* Type scale: each step is about 1.25x bigger than the one before */
+  --text-sm: 0.9rem;
+  --text-base: 1.0625rem;  /* 17px body text */
+  --text-lg: 1.25rem;
+  --text-xl: 1.6rem;
+  --text-2xl: 2.25rem;
 }
 
 /* ===== Reset: remove default browser spacing ===== */
@@ -21,9 +39,15 @@ html {
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--text-base);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;  /* big text looks better slightly tighter */
 }
 
 a {
@@ -31,28 +55,41 @@ a {
   text-decoration: none;
 }
 
+/* ===== Container: same width and side padding for every part of the page ===== */
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
 /* ===== Navigation bar ===== */
 .navbar {
   position: sticky;   /* stays at the top when you scroll */
   top: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
   background: rgba(15, 23, 42, 0.9);
   border-bottom: 1px solid var(--bg-light);
   z-index: 10;
 }
 
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
 .logo {
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   color: var(--text);
 }
 
 .navbar nav a {
   color: var(--muted);
-  margin-left: 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-left: var(--space-3);
   transition: color 0.2s;
 }
 
@@ -62,36 +99,37 @@ a {
 
 /* ===== Hero (big intro) ===== */
 .hero {
-  min-height: 80vh;
+  min-height: 75vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 2rem;
+  padding: var(--space-6) var(--space-4);
 }
 
 .hero-hello {
   color: var(--accent);
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
+  font-weight: 500;
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 8vw, 4.5rem); /* grows with screen size */
-  line-height: 1.1;
-  margin: 0.5rem 0;
+  font-size: clamp(2.75rem, 8vw, 4.5rem); /* grows with screen size */
+  font-weight: 800;
+  margin: var(--space-1) 0 var(--space-2);
 }
 
 .hero-role {
   color: var(--muted);
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
 }
 
 /* ===== Button ===== */
 .button {
   display: inline-block;
-  padding: 0.75rem 1.75rem;
+  padding: 0.75rem var(--space-4);
   border: 2px solid var(--accent);
   border-radius: var(--radius);
   color: var(--accent);
@@ -106,14 +144,14 @@ a {
 
 /* ===== Sections ===== */
 .section {
-  max-width: 900px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 4rem 2rem;
+  padding: var(--space-5) var(--space-4);  /* 48px top and bottom = 96px between sections */
 }
 
 .section h2 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-4);
 }
 
 .section h2::after {          /* small blue line under each heading */
@@ -121,14 +159,15 @@ a {
   display: block;
   width: 60px;
   height: 4px;
-  margin-top: 0.5rem;
+  margin-top: var(--space-1);
   background: var(--accent);
   border-radius: 2px;
 }
 
 .section p {
   color: var(--muted);
-  margin-bottom: 1.5rem;
+  max-width: 65ch;   /* about 65 characters per line: easy to read */
+  margin-bottom: var(--space-3);
 }
 
 /* ===== Skills ===== */
@@ -136,28 +175,33 @@ a {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-2);
 }
 
 .skills li {
   background: var(--bg-light);
-  padding: 0.5rem 1.25rem;
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-3);
   border-radius: 999px;   /* pill shape */
 }
 
 /* ===== Project cards ===== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);   /* two wide cards per row */
+  gap: var(--space-3);
 }
 
 .card {
   background: var(--bg-light);
-  padding: 1.5rem;
+  padding: var(--space-4);
   border-radius: var(--radius);
   border: 1px solid transparent;
   transition: transform 0.2s, border-color 0.2s;
+}
+
+.card-wide {
+  grid-column: 1 / -1;   /* this card stretches across both columns */
 }
 
 .card:hover {
@@ -166,7 +210,8 @@ a {
 }
 
 .card h3 {
-  margin-bottom: 0.5rem;
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-2);
 }
 
 .card p {
@@ -176,19 +221,39 @@ a {
 /* ===== Footer ===== */
 .footer {
   text-align: center;
-  padding: 2rem;
+  padding: var(--space-4);
   color: var(--muted);
+  font-size: var(--text-sm);
   border-top: 1px solid var(--bg-light);
 }
 
 /* ===== Small screens (phones) ===== */
-@media (max-width: 600px) {
-  .navbar {
+@media (max-width: 700px) {
+  .container,
+  .section {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .section {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .navbar-inner {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--space-1);
   }
 
   .navbar nav a {
-    margin: 0 0.6rem;
+    margin: 0 var(--space-1);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;   /* one card per row on phones */
+  }
+
+  .card {
+    padding: var(--space-3);
   }
 }
