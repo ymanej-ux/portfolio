@@ -130,8 +130,11 @@ section[id] {
   transition: color 0.2s;
 }
 
-.navbar nav a:hover {
-  color: var(--accent);
+/* Hover color only with a real mouse. On phones it stays blue after a tap. */
+@media (hover: hover) {
+  .navbar nav a:hover {
+    color: var(--accent);
+  }
 }
 
 /* ===== Hero (big intro) ===== */
@@ -192,20 +195,23 @@ section[id] {
   transition: background 0.2s, color 0.2s;
 }
 
-.button:hover {
-  background: var(--accent);
-  color: var(--bg);
-}
-
 /* Primary button: filled, for the ONE most important action */
 .button-primary {
   background: var(--accent);
   color: var(--bg);
 }
 
-.button-primary:hover {
-  background: #7dd3fc;   /* a lighter blue on hover */
-  border-color: #7dd3fc;
+/* Button hover only with a real mouse, so it doesn't get stuck after a tap on phones */
+@media (hover: hover) {
+  .button:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .button-primary:hover {
+    background: #7dd3fc;   /* a lighter blue on hover */
+    border-color: #7dd3fc;
+  }
 }
 
 /* ===== Sections ===== */
