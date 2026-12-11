@@ -55,6 +55,13 @@ a {
   text-decoration: none;
 }
 
+/* Keyboard users (Tab key) see a clear outline on the link they are on */
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 /* ===== Container: same width and side padding for every part of the page ===== */
 .container {
   max-width: var(--content-width);
@@ -66,9 +73,16 @@ a {
 .navbar {
   position: sticky;   /* stays at the top when you scroll */
   top: 0;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px);   /* blurs the text behind, so the menu stays readable */
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--bg-light);
   z-index: 10;
+}
+
+/* When you click a menu link, stop the heading BELOW the sticky navbar, not under it */
+section[id] {
+  scroll-margin-top: 80px;
 }
 
 .navbar-inner {
@@ -99,7 +113,7 @@ a {
 
 /* ===== Hero (big intro) ===== */
 .hero {
-  min-height: 75vh;
+  min-height: 70vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -121,9 +135,24 @@ a {
 }
 
 .hero-role {
+  color: var(--text);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.hero-tagline {
   color: var(--muted);
   font-size: var(--text-lg);
+  max-width: 34rem;   /* short lines are easier to read */
   margin-bottom: var(--space-4);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
 }
 
 /* ===== Button ===== */
@@ -140,6 +169,17 @@ a {
 .button:hover {
   background: var(--accent);
   color: var(--bg);
+}
+
+/* Primary button: filled, for the ONE most important action */
+.button-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.button-primary:hover {
+  background: #7dd3fc;   /* a lighter blue on hover */
+  border-color: #7dd3fc;
 }
 
 /* ===== Sections ===== */
@@ -218,6 +258,25 @@ a {
   margin-bottom: 0;
 }
 
+/* ===== Contact ===== */
+.contact-card {
+  background: var(--bg-light);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--accent);
+  padding: var(--space-5) var(--space-4);
+}
+
+.contact-card h3 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-2);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 /* ===== Footer ===== */
 .footer {
   text-align: center;
@@ -245,6 +304,10 @@ a {
     gap: var(--space-1);
   }
 
+  section[id] {
+    scroll-margin-top: 110px;   /* the navbar is taller on phones */
+  }
+
   .navbar nav a {
     margin: 0 var(--space-1);
   }
@@ -253,7 +316,8 @@ a {
     grid-template-columns: 1fr;   /* one card per row on phones */
   }
 
-  .card {
+  .card,
+  .contact-card {
     padding: var(--space-3);
   }
 }

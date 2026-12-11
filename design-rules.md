@@ -17,5 +17,20 @@ Ayaw pag-imbento og bag-ong numero sa matag margin o padding. Pagpili og scale (
 ## 5. Type scale: klaro nga kalainan sa gidak-on sa text
 Ang matag lebel sa heading kinahanglan klaro nga mas dako kaysa sunod (mga 1.25x). Kung halos parehas ang gidak-on sa heading ug sa body text, dili mahibal-an sa mata kung unsa ang importante.
 
+## 6. Sticky navbar: ayaw tabuni ang content
+Kung sticky ang navbar, butangi og `scroll-margin-top` ang mga section aron dili matabonan ang heading kung i-click ang menu link. Kung translucent ang background, gamita ang `backdrop-filter: blur()` aron mabasa gihapon ang menu.
+
+## 7. Hero: klaro nga mensahe + usa ka main action
+Sa unang tan-aw, isulti dayon kinsa ka, unsa imong buhat, ug kinsa imong matabangan. Usa ra ka **primary button** (filled) para sa pinaka-importante nga action, ug ang uban kay **secondary** (outline).
+
+## 8. Consistency sa pagsulat
+Isulat ang mga pangalan sa teknolohiya ug produkto sa ilang opisyal nga pagsulat (MySQL, FoxPro, JavaScript). Ang gagmay nga sayop sa spelling mopakita nga dili careful, bisan nindot ang design.
+
+## 9. Focus styles: para sa keyboard users
+Ayaw gyud tangtanga ang outline nga walay puli. Gamita ang `:focus-visible` para makita sa mga mogamit og Tab key kung asa sila sa page.
+
+## 10. Contact: himoang sayon ang pagkontak nimo
+Ang Contact section kinahanglan naay klaro nga imbitasyon ug labing menos duha ka paagi sa pagkontak (email, LinkedIn, GitHub). Kung lisod ka kontakon, dili ka nila kontakon.
+
 ---
 *Dugangi kini nga listahan matag makat-on ka og bag-ong rule.*
