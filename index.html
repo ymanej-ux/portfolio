@@ -68,7 +68,7 @@
   <!-- Connect the CSS file to this page.
        ?v=2 is a "cache buster": when you change style.css, raise the number (v=3, v=4...)
        so visitors' browsers download the new file instead of using an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -96,6 +96,8 @@
 
   <!-- Big intro section -->
   <section class="hero">
+    <!-- My photo: at the top of the page, so NO loading="lazy" (it should load right away) -->
+    <img class="hero-photo" src="images/emmanuel.webp" alt="Photo of Emmanuel Estorba" width="320" height="320" fetchpriority="high" decoding="async">
     <!-- Status pill: tells visitors right away that I am looking for work -->
     <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to developer roles and projects</p>
     <p class="hero-hello">Hello, I'm</p>
