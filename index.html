@@ -14,8 +14,10 @@
          width="800" height="500" loading="lazy" decoding="async">
     Do NOT use loading="lazy" on an image at the very top of the page.
   -->
-  <!-- Connect the CSS file to this page -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Connect the CSS file to this page.
+       ?v=2 is a "cache buster": when you change style.css, raise the number (v=3, v=4...)
+       so visitors' browsers download the new file instead of using an old saved copy. -->
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
