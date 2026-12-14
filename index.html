@@ -54,7 +54,7 @@
   <!-- Connect the CSS file to this page.
        ?v=2 is a "cache buster": when you change style.css, raise the number (v=3, v=4...)
        so visitors' browsers download the new file instead of using an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -149,6 +149,19 @@
           <p>The Pickleball Club Management System is a user-friendly application designed to simplify daily club operations, including court reservations, player registration, payments, queue management, and activity monitoring. It helps club owners and staff manage courts efficiently, track transactions, and provide a smooth playing experience for members and guests.</p>
         </article>
         <article class="card">
+          <!-- Demo video (no sound). preload="none": nothing is downloaded until the visitor presses play,
+               so phones on mobile data only load the small poster image. -->
+          <video class="card-video" controls muted playsinline preload="none"
+                 poster="images/water-refilling-poster.webp" width="1280" height="614"
+                 aria-describedby="water-video-desc">
+            <source src="images/water-refilling-demo.mp4" type="video/mp4">
+            <a href="images/water-refilling-demo.mp4">Download the Water Refilling System demo video</a>
+          </video>
+          <p class="visually-hidden" id="water-video-desc">
+            Silent 2-minute demo of the WaterFlow Water Refilling System: the dashboard, financial dashboard and
+            recurring expenses, POS sales, orders and deliveries, driver and customer management, credit management,
+            products, inventory, purchasing, container tracking, and reports.
+          </p>
           <h3>Water Refilling System</h3>
           <p>The Water Refilling Management System is a user-friendly application designed to streamline the daily operations of a water refilling business. It helps manage sales, inventory, customer accounts, deliveries, payments, and reports, allowing business owners to monitor transactions, track water supplies, and serve customers more efficiently.</p>
         </article>

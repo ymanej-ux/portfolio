@@ -378,6 +378,17 @@ section[id] {
   }
 }
 
+/* ===== Project demo video ===== */
+.card-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-3);
+  border-radius: calc(var(--radius) - 4px);
+  border: 1px solid #334155;
+  background: var(--bg);
+}
+
 /* ===== Lightbox (big screenshot) ===== */
 .lightbox {
   margin: auto;
