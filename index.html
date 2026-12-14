@@ -68,7 +68,7 @@
   <!-- Connect the CSS file to this page.
        ?v=2 is a "cache buster": when you change style.css, raise the number (v=3, v=4...)
        so visitors' browsers download the new file instead of using an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -79,13 +79,25 @@
   <header class="navbar">
     <!-- .container keeps the navbar lined up with the page content -->
     <div class="container navbar-inner">
-      <a href="#main" class="logo">Emmanuel</a>
+      <!-- Logo: the blue "E" badge (same picture as the favicon) + my name -->
+      <a href="#main" class="logo">
+        <img class="logo-mark" src="favicon.svg" alt="" width="40" height="40">
+        <span class="logo-text">Emmanuel <span class="logo-last">Estorba</span></span>
+      </a>
       <!-- aria-label: screen readers announce this as "Main navigation" -->
       <nav aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <!-- Hamburger button: only shown on phones (see style.css). nav.js opens and closes the menu.
+             aria-expanded tells screen readers if the menu is open. -->
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links">
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span class="menu-label">Menu</span>
+        </button>
+        <ul class="menu-links" id="menu-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -380,6 +392,7 @@
     <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">&rsaquo;</button>
   </dialog>
 
+  <script src="nav.js" defer></script>
   <script src="contact.js" defer></script>
   <script src="gallery.js?v=2" defer></script>
 </body>
