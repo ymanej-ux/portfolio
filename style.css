@@ -46,6 +46,55 @@ html {
   }
   * {
     transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===== Animations (all CSS, no JavaScript) =====
+   Every animation below is inside "prefers-reduced-motion: no-preference",
+   so it only runs for people who did NOT ask for less motion.
+   We move things with "translate" (not "transform"), so the card hover lift (transform) still works. */
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 var(--space-2); }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* The green dot "pings" 3 times when the page opens, then stays still */
+@keyframes ping {
+  from { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
+  to   { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Hero: each line rises in, one after the other (0.08s apart) */
+  .hero > * {
+    animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero > :nth-child(2) { animation-delay: 0.08s; }
+  .hero > :nth-child(3) { animation-delay: 0.16s; }
+  .hero > :nth-child(4) { animation-delay: 0.24s; }
+  .hero > :nth-child(5) { animation-delay: 0.32s; }
+  .hero > :nth-child(6) { animation-delay: 0.4s; }
+
+  .status-dot {
+    animation: ping 1.5s ease-out 0.8s 3;
+  }
+}
+
+/* 2. Sections fade in as they scroll into view.
+   "animation-timeline: view()" ties the animation to scrolling instead of time: CSS only, no JavaScript.
+   Browsers that do not know it yet simply show everything normally (@supports). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section h2,
+    .section > p,
+    .skills,
+    .card,
+    .contact-card {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
   }
 }
 
@@ -181,6 +230,72 @@ section[id] {
   align-items: center;
   text-align: center;
   padding: var(--space-6) var(--space-4);
+  position: relative;
+  isolation: isolate;   /* keeps the glow and grid (z-index -1) behind the text, but inside the hero */
+  overflow: hidden;
+}
+
+/* Faint grid lines behind the hero, fading out towards the edges.
+   Made with gradients only (no image file, no blur), so it is light even on cheap phones. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: var(--space-5) var(--space-5);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+}
+
+/* Soft blue and violet "light" glowing behind the name */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40% 45% at 35% 40%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(35% 40% at 65% 55%, rgba(129, 140, 248, 0.13), transparent 70%);
+}
+
+/* "Open to work" pill with a green dot */
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;   /* green = available */
+}
+
+/* The name fades from white to the accent blue. Both ends pass contrast easily on the dark navy. */
+.gradient-text {
+  background: linear-gradient(90deg, var(--text) 10%, var(--accent) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Windows High Contrast mode: show plain text instead of the gradient */
+@media (forced-colors: active) {
+  .gradient-text {
+    background: none;
+    color: CanvasText;
+  }
 }
 
 .hero-hello {
