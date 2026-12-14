@@ -54,7 +54,7 @@
   <!-- Connect the CSS file to this page.
        ?v=2 is a "cache buster": when you change style.css, raise the number (v=3, v=4...)
        so visitors' browsers download the new file instead of using an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -122,9 +122,29 @@
       <h2>Projects</h2>
       <div class="cards">
         <article class="card">
-          <img src="images/pickleball.webp"
-               alt="Dashboard of the Pickleball Club Management System, showing court totals, active sessions, outstanding balance, today's collections, and the status of each court"
-               width="1874" height="876" loading="lazy" decoding="async" class="card-img">
+          <!-- Screenshots: the first one is big, the rest become small thumbnails.
+               To add one, copy an <a class="gallery-item"> block and change href, src, alt, width and height.
+               Clicking opens it big (gallery.js). Without JavaScript, the link simply opens the image. -->
+          <div class="gallery" role="group" aria-label="Pickleball Club Management System screenshots">
+            <a class="gallery-item" href="images/pickleball-dashboard.webp"><img src="images/pickleball-dashboard.webp" alt="Dashboard showing court totals, active sessions, outstanding balance, today's collections, and the status of each court" width="1874" height="876" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-tv-display.webp"><img src="images/pickleball-tv-display.webp" alt="Smart TV display for players, showing a live clock and each court as occupied with a countdown timer or available" width="1863" height="888" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-courts.webp"><img src="images/pickleball-courts.webp" alt="Court Management page with court counts, a form to add a new court with its hourly rate, and the list of registered courts" width="1886" height="883" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-queue.webp"><img src="images/pickleball-queue.webp" alt="Waiting Queue page showing waiting and called groups, and an active court session with its own countdown timer" width="1857" height="860" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-queue-add.webp"><img src="images/pickleball-queue-add.webp" alt="Form to add a walk-in or registered group to the queue with number of players and playing hours, plus extension approval buttons" width="1604" height="885" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-sessions.webp"><img src="images/pickleball-sessions.webp" alt="Court Sessions page with session totals, search and date filters, and a table of session records with timer and status" width="1855" height="871" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-payments.webp"><img src="images/pickleball-payments.webp" alt="Payments page with total collections, outstanding balance, a breakdown by cash, GCash and bank transfer, and a form to record a payment" width="1876" height="876" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-payment-balances.webp"><img src="images/pickleball-payment-balances.webp" alt="Session payment balances table showing each session's total, amount paid, balance, and paid, partial or unpaid status" width="1609" height="875" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-payment-history.webp"><img src="images/pickleball-payment-history.webp" alt="Payment history with filters by method and date, listing receipts, payment type, method and amount with a View Receipt link" width="1590" height="736" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-reports.webp"><img src="images/pickleball-reports.webp" alt="Reports page with a date range, Export CSV and Print buttons, and totals for revenue, collections, expenses and net cash flow" width="1866" height="870" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-reports-daily.webp"><img src="images/pickleball-reports-daily.webp" alt="Daily sales and collections, monthly summary, and court performance tables in the reports" width="1573" height="896" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-reports-collections.webp"><img src="images/pickleball-reports-collections.webp" alt="Report tables for collections by payment method, expenses by category, and outstanding session balances" width="1541" height="821" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-reports-transactions.webp"><img src="images/pickleball-reports-transactions.webp" alt="Payment transactions report listing receipt number, date, group, court, payment method, reference and amount" width="1553" height="614" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-expenses.webp"><img src="images/pickleball-expenses.webp" alt="Expense Management page with monthly and daily expense totals and a form to record a new expense" width="1896" height="883" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-expense-list.webp"><img src="images/pickleball-expense-list.webp" alt="Expense transactions filtered by date and category, and the list of expense categories that can be added or deactivated" width="1583" height="890" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-settings.webp"><img src="images/pickleball-settings.webp" alt="Company Settings with the club name, address, contact details, currency and timezone" width="1480" height="836" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-settings-defaults.webp"><img src="images/pickleball-settings-defaults.webp" alt="Settings for default hourly rate and playing time, voice announcements in Cebuano, and player and queue permissions" width="1342" height="834" loading="lazy" decoding="async"></a>
+            <a class="gallery-item" href="images/pickleball-settings-courts.webp"><img src="images/pickleball-settings-courts.webp" alt="Court configuration settings to set the number of courts and each court's name and status" width="1408" height="744" loading="lazy" decoding="async"></a>
+          </div>
           <h3>Pickleball Club Management System</h3>
           <p>The Pickleball Club Management System is a user-friendly application designed to simplify daily club operations, including court reservations, player registration, payments, queue management, and activity monitoring. It helps club owners and staff manage courts efficiently, track transactions, and provide a smooth playing experience for members and guests.</p>
         </article>
@@ -209,6 +229,19 @@
     <p>&copy; 2026 Emmanuel</p>
   </footer>
 
+  <!-- Lightbox: shows a screenshot big. <dialog> gives us Esc-to-close and keyboard focus for free. -->
+  <dialog class="lightbox" aria-label="Screenshot viewer">
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <p class="lightbox-count" aria-live="polite"></p>
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">&lsaquo;</button>
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">&rsaquo;</button>
+  </dialog>
+
   <script src="contact.js" defer></script>
+  <script src="gallery.js" defer></script>
 </body>
 </html>
