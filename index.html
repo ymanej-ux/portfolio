@@ -3,6 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Content-Security-Policy: the list of places this page is ALLOWED to load things from.
+       If someone ever sneaks a script from another website into this page, the browser refuses to run it.
+         default-src 'self'      everything comes from this website, unless a rule below says otherwise
+         connect-src / form-action  the contact form may send to Web3Forms (and show its thank-you page)
+         img-src data:           small images written inside the code are OK
+         object-src 'none'       no old plugins (Flash, Java)
+         base-uri 'self'         nobody can change where relative links point to
+       If you add something from another website later (a font, a map, a video), add its address here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com https://web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <!-- Icons: the small picture on the browser tab, in bookmarks and on Google results -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- The icon when someone adds the site to their iPhone home screen -->
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <!-- Title: the blue clickable line on Google and the text on the browser tab.
        Most important words first; about 50-60 characters so Google does not cut it. -->
   <title>Emmanuel Estorba | Web &amp; App Developer, PHP &amp; MySQL</title>
