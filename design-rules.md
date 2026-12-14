@@ -40,5 +40,20 @@ Ang Contact section kinahanglan naay klaro nga imbitasyon ug labing menos duha k
 - **Hover:** ibutang ang hover effects sulod sa `@media (hover: hover)` kay walay mouse ang phone.
 - **Sukda:** tan-awa ang total page size sa Chrome DevTools → Network tab, ug sulayi ang "Slow 4G" throttling.
 
+## 12. Accessibility: website para sa tanan (WCAG)
+Ang **WCAG** (Web Content Accessibility Guidelines) mao ang internasyonal nga lagda kung unsaon paghimo og website nga magamit sa tanan: tigulang, dili klaro ang panan-aw, keyboard ra ang gamit, o naggamit og screen reader. Ang **level AA** ang kasagarang gipangayo sa gobyerno ug dagkong kompanya.
+
+**Checklist sa matag website:**
+- [ ] **Alt text:** ang matag `<img>` naay `alt` nga nagsulti kung unsa ang makita. Ang design-only nga image: `alt=""`.
+- [ ] **Contrast:** text **4.5:1** o labaw (dagko nga text 3:1). Ang ngilit sa input boxes ug buttons **3:1**. Sukda sa Chrome DevTools o sa webaim.org/resources/contrastchecker.
+- [ ] **Text size:** body text 16px o labaw. Walay text nga ubos sa 16px kung mahimo.
+- [ ] **Keyboard:** sulayi ang tibuok page gamit ang **Tab**, **Shift+Tab**, ug **Enter** ra. Maabot ba ang tanan? Makita ba kanunay kung asa ka (focus outline)?
+- [ ] **Skip link:** "Skip to main content" isip unang link.
+- [ ] **Labels:** ang matag input naay `<label for="...">`. Ang errors gisulat sa pulong, dili kolor ra.
+- [ ] **Structure:** usa ra ka `<h1>`, ang headings sunod-sunod (h1 → h2 → h3), ang content naa sa `<main>`, ug naa ang `<html lang="...">`.
+- [ ] **Links:** klaro ang text ("See my work", dili "click here"). Kung moabli og bag-ong tab, isulti kini.
+- [ ] **Zoom:** i-zoom ang browser ngadto sa **200%** (`Ctrl` + `+`). Mabasa pa ba ang tanan, nga walay naputol?
+- [ ] **Motion:** respetuha ang `prefers-reduced-motion`.
+
 ---
 *Dugangi kini nga listahan matag makat-on ka og bag-ong rule.*

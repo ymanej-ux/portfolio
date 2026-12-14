@@ -19,7 +19,7 @@
   --space-6: 4rem;     /* 64px */
 
   /* Type scale: each step is about 1.25x bigger than the one before */
-  --text-sm: 0.9rem;
+  --text-sm: 1rem;         /* 16px: the smallest text on the site, still easy to read for older eyes */
   --text-base: 1.0625rem;  /* 17px body text */
   --text-lg: 1.25rem;
   --text-xl: 1.6rem;
@@ -79,6 +79,41 @@ a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
   border-radius: 4px;
+}
+
+/* ===== Accessibility helpers ===== */
+
+/* Skip link: off-screen until it gets keyboard focus, then it appears at the top left */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* <main> gets focus from the skip link; no outline needed around the whole page */
+main:focus {
+  outline: none;
+}
+
+/* Text for screen readers only: hidden on screen, but still read out loud */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ===== Container: same width and side padding for every part of the page ===== */
@@ -340,7 +375,7 @@ section[id] {
   font-size: 1rem;           /* 16px or more: stops iPhones from zooming in on tap */
   color: var(--text);
   background: var(--bg);
-  border: 2px solid #334155;
+  border: 2px solid #64748b; /* 3:1 contrast or more, so people with weak eyesight can see the box edges */
   border-radius: var(--radius);
 }
 
