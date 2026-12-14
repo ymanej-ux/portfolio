@@ -312,6 +312,94 @@ section[id] {
   gap: var(--space-2);
 }
 
+/* ===== Contact form ===== */
+.contact-form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 36rem;
+  margin-bottom: var(--space-5);
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;          /* easy to tap */
+  padding: 0.75rem var(--space-2);
+  font: inherit;             /* inputs don't use the page font by default */
+  font-size: 1rem;           /* 16px or more: stops iPhones from zooming in on tap */
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid #334155;
+  border-radius: var(--radius);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.contact-form button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Red border on a field with a problem */
+.field [aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+.section .field-error {
+  color: #fca5a5;            /* soft red, readable on the dark background */
+  font-size: var(--text-sm);
+  margin: var(--space-1) 0 0;
+}
+
+.section .field-error:empty {
+  display: none;
+}
+
+.contact-form button {
+  justify-self: start;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.section .form-status {
+  margin: 0;
+  font-weight: 600;
+}
+
+.section .form-status.is-success { color: #86efac; }
+.section .form-status.is-error   { color: #fca5a5; }
+
+/* Hidden from people, but still in the form for spam bots to fall into */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.section .contact-or {
+  margin-bottom: var(--space-2);
+}
+
 /* ===== Footer ===== */
 .footer {
   text-align: center;
@@ -377,7 +465,8 @@ section[id] {
   }
 
   .hero-buttons .button,
-  .contact-links .button {
+  .contact-links .button,
+  .contact-form button {
     width: 100%;
   }
 
