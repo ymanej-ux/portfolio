@@ -10,6 +10,10 @@
   /* Content width: navbar and sections share this, so their edges line up */
   --content-width: 960px;
 
+  /* Height of the sticky header. Used by the header AND by scroll-margin-top,
+     so the two can never disagree. (Changed to 64px on phones, see the 700px media query.) */
+  --header-height: 80px;
+
   /* Spacing scale (8px steps). Only use these values for margin, padding and gap. */
   --space-1: 0.5rem;   /*  8px */
   --space-2: 1rem;     /* 16px */
@@ -184,17 +188,17 @@ main:focus {
   z-index: 10;
 }
 
-/* When you click a menu link, stop the heading BELOW the sticky navbar, not under it */
+/* When you click a menu link, stop the heading BELOW the sticky navbar, not under it,
+   with a little breathing room (the header height + 16px) */
 section[id] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--header-height) + var(--space-2));
 }
 
 .navbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: var(--space-2);
-  padding-bottom: var(--space-2);
+  min-height: calc(var(--header-height) - 1px);   /* the header's height comes from the variable (minus the 1px bottom border) */
 }
 
 /* Logo: blue "E" badge + name. Bigger than before, so it reads like a brand. */
@@ -251,6 +255,13 @@ section[id] {
   .navbar nav a:hover {
     color: var(--accent);
   }
+}
+
+/* "You are here": nav.js puts aria-current on the link of the section on screen.
+   Blue text AND a line under it, so it is not shown by color alone (WCAG). */
+.navbar nav a[aria-current="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 /* ===== Hero (big intro) ===== */
@@ -908,14 +919,12 @@ html:has(.lightbox[open]) {
     -webkit-backdrop-filter: none;
   }
 
-  .navbar-inner {
-    gap: var(--space-2);
-    padding-top: var(--space-1);
-    padding-bottom: var(--space-1);
+  :root {
+    --header-height: 64px;   /* shorter header on phones; scroll-margin-top follows automatically */
   }
 
-  section[id] {
-    scroll-margin-top: 80px;   /* the navbar is one row again on phones */
+  .navbar-inner {
+    gap: var(--space-2);
   }
 
   .logo {
@@ -1018,10 +1027,17 @@ html:has(.lightbox[open]) {
   .has-js .menu-links li:last-child a {
     border-bottom: 0;
   }
+
+  /* In the phone panel the marker is a bar on the left instead of a line underneath */
+  .has-js .menu-links a[aria-current="true"] {
+    box-shadow: inset 3px 0 0 var(--accent);
+    padding-left: var(--space-2);
+  }
 }
 
-/* Very small phones: show only the three lines. The word stays for screen readers. */
-@media (max-width: 370px) {
+/* Most phones: show only the three lines, so the full name fits on one line.
+   The word "Menu" stays for screen readers. */
+@media (max-width: 420px) {
   .menu-label {
     position: absolute;
     width: 1px;
@@ -1038,10 +1054,19 @@ html:has(.lightbox[open]) {
   }
 
   .logo {
-    font-size: 17px;
     white-space: nowrap;   /* keep the name on one line */
   }
+}
 
+/* Very small phones (320px): a slightly smaller name */
+@media (max-width: 360px) {
+  .logo {
+    font-size: 17px;
+  }
+}
+
+/* Phones (continued): hero, buttons and project cards */
+@media (max-width: 700px) {
   .hero {
     min-height: auto;   /* don't force a tall empty hero on short phone screens */
     padding: var(--space-5) var(--space-3);
