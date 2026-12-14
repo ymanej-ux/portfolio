@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap: a list of every page on this site, for Google.
+     When you add a new page (for example a blog post), add a new <url> block
+     and update <lastmod> to the date you changed it (YYYY-MM-DD). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ymanej-ux.github.io/portfolio/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+</urlset>

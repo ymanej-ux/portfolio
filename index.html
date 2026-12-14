@@ -3,11 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emmanuel | Web Developer</title>
+  <!-- Title: the blue clickable line on Google and the text on the browser tab.
+       Most important words first; about 50-60 characters so Google does not cut it. -->
+  <title>Emmanuel Estorba | Web &amp; App Developer, PHP &amp; MySQL</title>
   <!-- Colors the phone's browser bar to match the site -->
   <meta name="theme-color" content="#0f172a">
-  <!-- Short summary shown by Google and when the link is shared -->
-  <meta name="description" content="Emmanuel, web and app developer. I build practical systems for real businesses using PHP and MySQL.">
+  <!-- Description: the gray text under the title on Google. About 150 characters. -->
+  <meta name="description" content="Web and app developer in the Philippines. I build business systems with PHP and MySQL: reservations, sales, inventory and reports. Let's work together.">
+  <!-- Canonical: tells Google "this is the one official address of this page" -->
+  <link rel="canonical" href="https://ymanej-ux.github.io/portfolio/">
+  <!-- Points search engines to the list of pages -->
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+  <!-- ===== Open Graph: the preview card on Facebook, Messenger, LinkedIn and Viber ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Emmanuel Estorba">
+  <meta property="og:url" content="https://ymanej-ux.github.io/portfolio/">
+  <meta property="og:title" content="Emmanuel Estorba | Web &amp; App Developer">
+  <meta property="og:description" content="I build practical business systems with PHP and MySQL, from club management to water refilling. Send me a message!">
+  <!-- The share image must be a full https:// address, a PNG or JPG (not SVG), 1200 x 630 px -->
+  <meta property="og:image" content="https://ymanej-ux.github.io/portfolio/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Emmanuel Estorba, Web and App Developer. PHP, MySQL, HTML, CSS.">
+  <meta property="og:locale" content="en_PH">
+  <!-- Same big preview card on X (Twitter) -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Structured data: tells Google in its own language who this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Emmanuel Estorba",
+    "jobTitle": "Web and App Developer",
+    "url": "https://ymanej-ux.github.io/portfolio/",
+    "knowsAbout": ["PHP", "MySQL", "HTML", "CSS", "Web development"],
+    "sameAs": [
+      "https://www.linkedin.com/in/emmanuel-estorba-9a7b8242/",
+      "https://github.com/ymanej-ux"
+    ]
+  }
+  </script>
   <!--
     When you add images later, write them like this:
     <img src="images/project.webp" alt="What the image shows"

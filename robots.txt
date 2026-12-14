@@ -1,0 +1,7 @@
+# robots.txt: rules for search engine robots (Google, Bing...)
+# "User-agent: *" means all robots. "Allow: /" means they may read everything.
+User-agent: *
+Allow: /
+
+# Where to find the list of pages
+Sitemap: https://ymanej-ux.github.io/portfolio/sitemap.xml
