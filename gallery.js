@@ -32,7 +32,7 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
     last.dataset.more = "+" + hiddenCount;
     const note = document.createElement("span");
     note.className = "visually-hidden";
-    note.textContent = " (and " + hiddenCount + " more screenshots)";
+    note.textContent = " (and " + hiddenCount + " more screenshot" + (hiddenCount === 1 ? ")" : "s)");
     last.append(note);
   }
 
