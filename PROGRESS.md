@@ -54,6 +54,7 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26â
 - `demo-salon-cebu` and `demo-tutoring-davao` use the older template files (fine, the new features are opt-in).
 
 - Left from the lesson 34 review: hide-and-fade of the hero text slows the first view; links inside text need an underline; keyboard focus can hide under the header; the lightbox caption is not read aloud on Next/Previous; one page per system for Google; a "Website by" link on the demo sites.
+- CE Empanada moved to Cloudflare Pages on 2026-12-15: https://ce-empanada.pages.dev/ (updates by itself after each push). Reason: my home Wi-Fi provider cannot reach GitHub Pages over IPv6, so pages took minutes to open. The old github.io address stays on. Still to do: change the link on the Facebook page, add the new address in Google Search Console, report the IPv6 problem to the provider.
 - Light mode not yet checked on my real phone.
 - Carinderia repo: 4 untracked files (`googlecd25d86c76499040.html`, `images/usermanagement*.webp`, `images/waterrefillingvideo.mp4`), and the new "portfolio" entry in `carinderia/.claude/launch.json` is not committed.
 - Output style is still **Learning**. Switch back to Default when I just want the work done.
