@@ -14,7 +14,7 @@ Emmanuel Estorba's personal portfolio: a static one-page site (plain HTML, CSS a
 
 ## How the page is put together
 
-- `index.html` holds all content: hero (photo, status pill), About, Services (for small business owners, with a short Cebuano line), Skills (grouped), Projects, Contact. It also holds the SEO and sharing data in `<head>`: meta description, Open Graph and Twitter tags (`images/share.png`, 1200x630), and JSON-LD (`knowsAbout` lists the skills). Keep the JSON-LD, Skills section and project tags consistent with each other.
+- `index.html` holds all content: hero (photo, status pill), About, Services (for small business clients abroad: English only, remote work), Skills (grouped), Projects, Contact. It also holds the SEO and sharing data in `<head>`: meta description, Open Graph and Twitter tags (`images/share.png`, 1200x630), and JSON-LD (`knowsAbout` lists the skills). Keep the JSON-LD, Skills section and project tags consistent with each other.
 - **Content-Security-Policy** is a `<meta>` tag in `index.html`. Only same-site files are allowed, plus `api.web3forms.com` for the form. This means no inline `<script>` code, no `style="..."` attributes, and no outside fonts or scripts unless the CSP line is changed on purpose.
 - **Cache-busting:** `style.css?v=N` and `gallery.js?v=N` in `index.html`. Raise the number whenever that file changes, or returning visitors keep the old copy.
 - `style.css` uses CSS variables and a spacing scale (`--space-1` … ). Animations are CSS only: hero entrance animations, and scroll reveal inside `@supports (animation-timeline: view())`. Everything turns off under `prefers-reduced-motion`. Animate only `opacity` and `transform`/`translate`.
