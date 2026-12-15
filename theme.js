@@ -5,6 +5,10 @@
 const STORAGE_KEY = "theme";   // the name we save the visitor's choice under in localStorage
 const root = document.documentElement;   // the <html> element
 
+// Tell the CSS that JavaScript is running, so phones show the Menu button from the very first moment.
+// (Before, nav.js did this later and the page jumped up while loading.)
+root.classList.add("has-js");
+
 // ---------- 1. Pick the theme for this visit ----------
 
 // Returns "light" or "dark".

@@ -68,7 +68,9 @@ lightbox.addEventListener("click", (event) => {
 // Swipe left / right on phones
 let touchStartX = null;
 lightbox.addEventListener("touchstart", (event) => {
-  touchStartX = event.touches[0].clientX;
+  // Two fingers, or already zoomed in: the visitor is zooming or looking around, not swiping
+  const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+  touchStartX = event.touches.length === 1 && !zoomed ? event.touches[0].clientX : null;
 }, { passive: true });
 lightbox.addEventListener("touchend", (event) => {
   if (touchStartX === null || current.length < 2) return;

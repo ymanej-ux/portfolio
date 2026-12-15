@@ -23,12 +23,18 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26â
 - Claude Code installed in the terminal (`claude`), signed in, manual permission mode
 - `C:\Users\Yman\explore\todo`: someone else's todo app, read and given a "Clear completed" button (study only, not committed)
 
-**Lessons done:** 23â€“33
+**Lessons done:** 23â€“34
 - 23â€“29: demo sites, animations, landing page, CLAUDE.md, stopping Claude, reading other people's code, @ mentions
 - 30: PROGRESS.md and the context window (`/context`, `/compact`, `/clear`, new session, `/resume`)
 - 31: Learning output style (Claude leaves a `TODO(human)` for me, then checks my code). Built the light/dark switch.
 - 32: `/model` and `/usage`
-- 33: Skills. Made `/new-client-site` in `carinderia/.claude/skills/new-client-site/SKILL.md` (commit `0583068`, not pushed). It asks 6 questions, copies the template to `C:\Users\Yman\demo-<type>-<city>`, fills `site.json` and `menu.json`, checks contrast, tests, and commits. **Not tried yet.**
+- 33: Skills. Made `/new-client-site` in `carinderia/.claude/skills/new-client-site/SKILL.md` (commit `0583068`, not pushed). It asks 6 questions, copies the template to `C:\Users\Yman\demo-<type>-<city>`, fills `site.json` and `menu.json`, checks contrast, tests, and commits. Tried on 2026-12-15 with a real business: CE Empanada (live).
+- 34: Subagents. Three reviewers (accessibility, SEO, phone speed) worked at the same time and reported 11 problems. Fixed the top five: "Remote Web Developer" in the visible text, small thumbnail copies (`*-small.webp`, 1,065 KB â†’ 231 KB), no more page jump while loading (`has-js` is now set on `<html>` by `theme.js`), screenshots stay readable when zoomed in, and the phone menu scrolls on low screens.
+
+**What I learned about subagents (lesson 34)**
+- A subagent is a helper Claude with its own chat. It gets one clear job and sends back only a report.
+- Good for big work that splits into separate parts. Not needed for small fixes (three helpers use more of my limit).
+- Always check a report before using it: one suggested fix was incomplete.
 
 **What I learned about models (lesson 32)**
 - Haiku = fastest, uses the least of my limits. Sonnet = everyday work. Opus = smart, for planning and hard bugs. Fable = smartest, costs the most (may not be on my Pro plan).
@@ -47,6 +53,7 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26â
 - Practise pressing **Esc** in the terminal to stop Claude mid-task (lesson 27 was done in the desktop app).
 - `demo-salon-cebu` and `demo-tutoring-davao` use the older template files (fine, the new features are opt-in).
 
+- Left from the lesson 34 review: hide-and-fade of the hero text slows the first view; links inside text need an underline; keyboard focus can hide under the header; the lightbox caption is not read aloud on Next/Previous; one page per system for Google; a "Website by" link on the demo sites.
 - Light mode not yet checked on my real phone.
 - Carinderia repo: 4 untracked files (`googlecd25d86c76499040.html`, `images/usermanagement*.webp`, `images/waterrefillingvideo.mp4`), and the new "portfolio" entry in `carinderia/.claude/launch.json` is not committed.
 - Output style is still **Learning**. Switch back to Default when I just want the work done.
@@ -54,7 +61,7 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26â
 ## Next three steps
 
 1. ~~Start a new session and prompt 33~~ Done 2026-12-15. In that session Claude checked the **live** site at phone width (375px) in its browser: one card per row, page not wider than the screen, hamburger menu opens, light/dark switch works and is remembered after reload, no Console errors. (A real phone is still the final test, see step 2.)
-1b. **Try the skill:** open a new session in the `carinderia` folder (skills only show in the folder they live in), type `/new-client-site`, answer the 6 questions. Then prompt 34 of the course.
+1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Next: prompt 35 of the course.
 2. Open the live portfolio on my real phone: light/dark switch (Menu â†’ "Switch to light mode", close and reopen the browser: it should stay light), hamburger menu, "you are here" bar, one card per row.
 3. In the terminal: try `/context`, `/model`, `/usage` and `/resume`, and practise Esc on a small change.
 

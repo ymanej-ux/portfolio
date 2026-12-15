@@ -6,8 +6,7 @@ const navbar = document.querySelector(".navbar");
 const toggle = navbar.querySelector(".menu-toggle");
 const links = navbar.querySelector(".menu-links");
 
-// Tell the CSS that JavaScript is running, so it may hide the links behind the button
-navbar.classList.add("has-js");
+// The "has-js" class that hides the links behind the button is set on <html> by theme.js
 
 function setOpen(open) {
   navbar.classList.toggle("menu-open", open);
