@@ -23,13 +23,21 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26â
 - Claude Code installed in the terminal (`claude`), signed in, manual permission mode
 - `C:\Users\Yman\explore\todo`: someone else's todo app, read and given a "Clear completed" button (study only, not committed)
 
-**Lessons done:** 23â€“34
+**Lessons done:** 23â€“35
 - 23â€“29: demo sites, animations, landing page, CLAUDE.md, stopping Claude, reading other people's code, @ mentions
 - 30: PROGRESS.md and the context window (`/context`, `/compact`, `/clear`, new session, `/resume`)
 - 31: Learning output style (Claude leaves a `TODO(human)` for me, then checks my code). Built the light/dark switch.
 - 32: `/model` and `/usage`
 - 33: Skills. Made `/new-client-site` in `carinderia/.claude/skills/new-client-site/SKILL.md` (commit `0583068`, not pushed). It asks 6 questions, copies the template to `C:\Users\Yman\demo-<type>-<city>`, fills `site.json` and `menu.json`, checks contrast, tests, and commits. Tried on 2026-12-15 with a real business: CE Empanada (live).
 - 34: Subagents. Three reviewers (accessibility, SEO, phone speed) worked at the same time and reported 11 problems. Fixed the top five: "Remote Web Developer" in the visible text, small thumbnail copies (`*-small.webp`, 1,065 KB â†’ 231 KB), no more page jump while loading (`has-js` is now set on `<html>` by `theme.js`), screenshots stay readable when zoomed in, and the phone menu scrolls on low screens.
+- 35: Safe permissions. Wrote `carinderia/.claude/settings.json`: read-only git commands run without asking; deleting, installing and uploading always ask.
+
+**What I learned about permissions (lesson 35)**
+- Order: deny, then ask, then allow. An ask rule wins even if another file allows the same command.
+- Manual = asks before most changes. Accept edits = file edits run without asking, and so does `rm` inside the project folder (unless an ask rule stops it). Plan = reads and plans first, changes nothing until I agree.
+- Tested in a temporary folder in Accept edits mode: without the rules `rm a.txt` deleted the file; with the rules it was stopped.
+- Rules match the text of the command. They are a safety net, not a wall: a script can still delete files.
+- The rules work only in the project folder that has the file (now: carinderia).
 
 **What I learned about subagents (lesson 34)**
 - A subagent is a helper Claude with its own chat. It gets one clear job and sends back only a report.
@@ -54,7 +62,7 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26â
 - `demo-salon-cebu` and `demo-tutoring-davao` use the older template files (fine, the new features are opt-in).
 
 - Left from the lesson 34 review: hide-and-fade of the hero text slows the first view; links inside text need an underline; keyboard focus can hide under the header; the lightbox caption is not read aloud on Next/Previous; one page per system for Google; a "Website by" link on the demo sites.
-- CE Empanada moved to Cloudflare Pages on 2026-12-15: https://ce-empanada.pages.dev/ (updates by itself after each push). Reason: my home Wi-Fi provider cannot reach GitHub Pages over IPv6, so pages took minutes to open. The old github.io address stays on. Still to do: change the link on the Facebook page, add the new address in Google Search Console, report the IPv6 problem to the provider.
+- CE Empanada moved to Cloudflare Pages on 2026-12-15: https://ce-empanada.pages.dev/ (updates by itself after each push). Reason: my home Wi-Fi provider cannot reach GitHub Pages over IPv6, so pages took minutes to open. The old github.io address stays on. Facebook link changed, Search Console added and sitemap sent. Photos and video made lighter (first load about 186 KB in a lab test). Still to do: Request Indexing for the new address from 2026-12-16 (daily quota was used up), report the IPv6 and DNS problems to the provider.
 - Light mode not yet checked on my real phone.
 - Carinderia repo: 4 untracked files (`googlecd25d86c76499040.html`, `images/usermanagement*.webp`, `images/waterrefillingvideo.mp4`), and the new "portfolio" entry in `carinderia/.claude/launch.json` is not committed.
 - Output style is still **Learning**. Switch back to Default when I just want the work done.
@@ -62,7 +70,7 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26â
 ## Next three steps
 
 1. ~~Start a new session and prompt 33~~ Done 2026-12-15. In that session Claude checked the **live** site at phone width (375px) in its browser: one card per row, page not wider than the screen, hamburger menu opens, light/dark switch works and is remembered after reload, no Console errors. (A real phone is still the final test, see step 2.)
-1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Next: prompt 35 of the course.
+1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Prompt 35 done too. Next: prompt 36 of the course.
 2. Open the live portfolio on my real phone: light/dark switch (Menu â†’ "Switch to light mode", close and reopen the browser: it should stay light), hamburger menu, "you are here" bar, one card per row.
 3. In the terminal: try `/context`, `/model`, `/usage` and `/resume`, and practise Esc on a small change.
 
