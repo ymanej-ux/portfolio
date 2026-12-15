@@ -5,7 +5,23 @@
   --text: #e2e8f0;        /* main text */
   --muted: #94a3b8;       /* softer gray text */
   --accent: #38bdf8;      /* bright blue for highlights */
+  --accent-hover: #7dd3fc;        /* lighter blue: primary button hover */
+  --tag-text: #7dd3fc;            /* light blue: 9:1 contrast on the card */
+  --border: #334155;              /* thin borders around cards and screenshots */
+  --border-strong: #64748b;       /* input boxes and round buttons: 3:1 or more */
+  --border-control: #475569;      /* menu and theme buttons: 3:1 against the background */
+  --navbar-bg: rgba(15, 23, 42, 0.85);   /* see-through header on computers */
+  --overlay: rgba(15, 23, 42, 0.72);     /* dark layer behind the "+12" label */
+  --backdrop: rgba(2, 6, 23, 0.92);      /* behind the big screenshot (lightbox) */
+  --grid-line: rgba(148, 163, 184, 0.07); /* faint grid lines in the hero */
+  --shadow: rgba(0, 0, 0, 0.4);
+  --error: #fca5a5;               /* soft red, readable on the dark background */
+  --error-border: #f87171;
+  --success: #86efac;
   --radius: 12px;         /* rounded corners */
+
+  /* Tells the browser this page is dark, so scrollbars and form controls are dark too */
+  color-scheme: dark;
 
   /* Content width: navbar and sections share this, so their edges line up */
   --content-width: 960px;
@@ -28,6 +44,32 @@
   --text-lg: 1.25rem;
   --text-xl: 1.6rem;
   --text-2xl: 2.25rem;
+}
+
+/* ===== Light mode =====
+   theme.js puts data-theme="light" on <html>. Only the color variables change;
+   every rule below keeps working because it uses the variables.
+   Contrast checked on white: --text 17:1, --muted 7.6:1, --accent 5.9:1, --error 6.5:1, --success 5:1. */
+:root[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-light: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0369a1;        /* darker blue: the bright one is too pale on white */
+  --accent-hover: #075985;
+  --tag-text: #075985;
+  --border: #e2e8f0;
+  --border-strong: #64748b;
+  --border-control: #64748b;
+  --navbar-bg: rgba(248, 250, 252, 0.85);
+  --overlay: rgba(248, 250, 252, 0.8);
+  --backdrop: rgba(248, 250, 252, 0.96);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --shadow: rgba(15, 23, 42, 0.12);
+  --error: #b91c1c;
+  --error-border: #dc2626;
+  --success: #15803d;
+  color-scheme: light;
 }
 
 /* ===== Reset: remove default browser spacing ===== */
@@ -181,7 +223,7 @@ main:focus {
 .navbar {
   position: sticky;   /* stays at the top when you scroll */
   top: 0;
-  background: rgba(15, 23, 42, 0.85);
+  background: var(--navbar-bg);
   backdrop-filter: blur(10px);   /* blurs the text behind, so the menu stays readable */
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--bg-light);
@@ -264,6 +306,58 @@ section[id] {
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
+/* ===== Light / dark switch (last item of the menu) =====
+   Computers: a round 48px icon button at the end of the menu row.
+   Phones: a full-width row with words at the bottom of the hamburger panel (see the 700px block).
+   Without JavaScript the <li> keeps its "hidden" attribute, so the button never shows. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-light);
+  border: 1px solid var(--border-control);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Show the sun in dark mode (click = go light), the moon in light mode (click = go dark) */
+.theme-icon-moon { display: none; }
+[data-theme="light"] .theme-icon-sun { display: none; }
+[data-theme="light"] .theme-icon-moon { display: block; }
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+/* On computers the words are for screen readers only; the icon is enough on screen */
+@media (min-width: 701px) {
+  .theme-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 /* ===== Hero (big intro) ===== */
 .hero {
   min-height: 70vh;
@@ -286,8 +380,8 @@ section[id] {
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: var(--space-5) var(--space-5);
   -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
   mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
@@ -423,8 +517,8 @@ section[id] {
   }
 
   .button-primary:hover {
-    background: #7dd3fc;   /* a lighter blue on hover */
-    border-color: #7dd3fc;
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
   }
 }
 
@@ -488,7 +582,7 @@ section[id] {
 
 .skill-group {
   background: var(--bg-light);
-  border: 1px solid #334155;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--space-3);
 }
@@ -518,7 +612,7 @@ section[id] {
   font-size: var(--text-sm);
   line-height: 1.5;
   padding: 0 var(--space-1);
-  color: #7dd3fc;                          /* light blue: 9:1 contrast on the card */
+  color: var(--tag-text);
   background: rgba(56, 189, 248, 0.08);
   border: 1px solid rgba(56, 189, 248, 0.3);
   border-radius: 6px;
@@ -597,7 +691,7 @@ section[id] {
   aspect-ratio: 16 / 10;        /* all thumbnails the same shape, whatever the screenshot size */
   overflow: hidden;
   border-radius: calc(var(--radius) - 4px);
-  border: 1px solid #334155;
+  border: 1px solid var(--border);
   background: var(--bg);        /* shows while the image is still loading */
   cursor: zoom-in;
 }
@@ -630,7 +724,7 @@ section[id] {
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(15, 23, 42, 0.72);
+  background: var(--overlay);
   color: var(--text);
   font-size: var(--text-xl);
   font-weight: 700;
@@ -649,7 +743,7 @@ section[id] {
   height: auto;
   margin-bottom: var(--space-3);
   border-radius: calc(var(--radius) - 4px);
-  border: 1px solid #334155;
+  border: 1px solid var(--border);
   background: var(--bg);
 }
 
@@ -666,7 +760,7 @@ section[id] {
 }
 
 .lightbox::backdrop {
-  background: rgba(2, 6, 23, 0.92);
+  background: var(--backdrop);
 }
 
 /* Stop the page behind from scrolling while the lightbox is open */
@@ -716,7 +810,7 @@ html:has(.lightbox[open]) {
   line-height: 1;
   color: var(--text);
   background: var(--bg-light);
-  border: 2px solid #64748b;
+  border: 2px solid var(--border-strong);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -830,7 +924,7 @@ html:has(.lightbox[open]) {
   font-size: 1rem;           /* 16px or more: stops iPhones from zooming in on tap */
   color: var(--text);
   background: var(--bg);
-  border: 2px solid #64748b; /* 3:1 contrast or more, so people with weak eyesight can see the box edges */
+  border: 2px solid var(--border-strong); /* 3:1 contrast or more, so people with weak eyesight can see the box edges */
   border-radius: var(--radius);
 }
 
@@ -847,11 +941,11 @@ html:has(.lightbox[open]) {
 
 /* Red border on a field with a problem */
 .field [aria-invalid="true"] {
-  border-color: #f87171;
+  border-color: var(--error-border);
 }
 
 .section .field-error {
-  color: #fca5a5;            /* soft red, readable on the dark background */
+  color: var(--error);
   font-size: var(--text-sm);
   margin: var(--space-1) 0 0;
 }
@@ -877,8 +971,8 @@ html:has(.lightbox[open]) {
   font-weight: 600;
 }
 
-.section .form-status.is-success { color: #86efac; }
-.section .form-status.is-error   { color: #fca5a5; }
+.section .form-status.is-success { color: var(--success); }
+.section .form-status.is-error   { color: var(--error); }
 
 /* Hidden from people, but still in the form for spam bots to fall into */
 .honeypot {
@@ -959,7 +1053,7 @@ html:has(.lightbox[open]) {
     font-weight: 600;
     color: var(--text);
     background: var(--bg-light);
-    border: 1px solid #475569;   /* 3:1 against the dark background */
+    border: 1px solid var(--border-control);   /* 3:1 against the background */
     border-radius: 10px;
     cursor: pointer;
   }
@@ -1006,8 +1100,8 @@ html:has(.lightbox[open]) {
     gap: 0;
     padding: var(--space-1) var(--space-3) var(--space-2);
     background: var(--bg);
-    border-bottom: 1px solid #334155;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 16px 32px var(--shadow);
   }
 
   .has-js.menu-open .menu-links {
@@ -1032,6 +1126,21 @@ html:has(.lightbox[open]) {
   .has-js .menu-links a[aria-current="true"] {
     box-shadow: inset 3px 0 0 var(--accent);
     padding-left: var(--space-2);
+  }
+
+  /* The light/dark switch becomes a normal row in the phone panel: icon + words */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    width: 100%;
+    height: auto;
+    min-height: 52px;
+    padding: 0 var(--space-1);
+    font-size: 18px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
   }
 }
 
