@@ -52,7 +52,7 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26â
 
 ## Next three steps
 
-1. Start a **new session** in this folder and prompt 33 of the course ("Read PROGRESS.md and continue from the next step"). Pick the model to match the task.
+1. ~~Start a new session and prompt 33~~ Done 2026-12-15. In that session Claude checked the **live** site at phone width (375px) in its browser: one card per row, page not wider than the screen, hamburger menu opens, light/dark switch works and is remembered after reload, no Console errors. (A real phone is still the final test, see step 2.)
 2. Open the live portfolio on my real phone: light/dark switch (Menu â†’ "Switch to light mode", close and reopen the browser: it should stay light), hamburger menu, "you are here" bar, one card per row.
 3. In the terminal: try `/context`, `/model`, `/usage` and `/resume`, and practise Esc on a small change.
 
