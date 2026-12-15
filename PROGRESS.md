@@ -1,7 +1,7 @@
 # PROGRESS.md
 
 Where I am in my web development course, so the next session can continue without re-reading old chats.
-Last updated: 2026-12-14. Course: Level 3 (Claude Code power tools), prompts 26–40.
+Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26–40.
 
 ## What we built
 
@@ -11,10 +11,11 @@ Last updated: 2026-12-14. Course: Level 3 (Claude Code power tools), prompts 26�
 - 6 projects: Pickleball, Water Refilling (video), Pharmacy POS, Small Business Template (+3 demos), English tutoring landing page, this portfolio
 - Header: "E" badge logo + full name, hamburger menu on phones, "you are here" marker (`aria-current`), `--header-height` variable
 - Favicon, Content-Security-Policy, CSS-only scroll reveal, `prefers-reduced-motion` respected
+- **Light / dark mode switch** (lesson 31, `c5601ab`, live): last item of the menu (icon on computers, a row in the phone menu). All colors are CSS variables; `:root[data-theme="light"]` swaps them (contrast checked). `theme.js` loads in `<head>` without `defer` (no flash). I wrote `getStartingTheme()` myself: saved choice → device setting → dark.
 - `CLAUDE.md` (project memory with my "How I work" rules)
 
 **Other repos** (all on GitHub Pages under `ymanej-ux`)
-- `carinderia`: reusable small business template (site.json + menu.json); opt-in animations, photo slider, autoplay with Pause
+- `carinderia`: reusable small business template (site.json + menu.json); opt-in animations, photo slider, autoplay with Pause. Has its own `PROGRESS.md` (pushed, `3873192`).
 - `demo-salon-cebu`, `demo-resort-elnido` (with animations), `demo-tutoring-davao`
 - `demo-english-tutoring`: "Sinag English" landing page + `COPYWRITING.md` (12 copywriting rules and a client checklist)
 
@@ -22,7 +23,21 @@ Last updated: 2026-12-14. Course: Level 3 (Claude Code power tools), prompts 26�
 - Claude Code installed in the terminal (`claude`), signed in, manual permission mode
 - `C:\Users\Yman\explore\todo`: someone else's todo app, read and given a "Clear completed" button (study only, not committed)
 
-**Lessons done:** 23–29 (demo sites, animations, landing page, CLAUDE.md, stopping Claude, reading other people's code, @ mentions)
+**Lessons done:** 23–32
+- 23–29: demo sites, animations, landing page, CLAUDE.md, stopping Claude, reading other people's code, @ mentions
+- 30: PROGRESS.md and the context window (`/context`, `/compact`, `/clear`, new session, `/resume`)
+- 31: Learning output style (Claude leaves a `TODO(human)` for me, then checks my code). Built the light/dark switch.
+- 32: `/model` and `/usage`
+
+**What I learned about models (lesson 32)**
+- Haiku = fastest, uses the least of my limits. Sonnet = everyday work. Opus = smart, for planning and hard bugs. Fable = smartest, costs the most (may not be on my Pro plan).
+- Typo → Haiku. New page → Sonnet. Planning a big app or a hard bug → Opus.
+- `/usage` shows the 5-hour limit and the weekly limit (the weekly one matters more). On 2026-12-15: 5-hour 9%, weekly 20%, extra usage off.
+- A long chat uses up the limit faster (every message re-sends the whole conversation), so a new session also saves usage.
+
+**What I learned about JavaScript (lesson 31)**
+- JavaScript is case sensitive: `"light"` and `"LIGHT"` are different. Use `===`.
+- `return` gives the answer AND stops the function. The order of the `if`s is the decision.
 
 ## Not finished
 
@@ -31,11 +46,15 @@ Last updated: 2026-12-14. Course: Level 3 (Claude Code power tools), prompts 26�
 - Practise pressing **Esc** in the terminal to stop Claude mid-task (lesson 27 was done in the desktop app).
 - `demo-salon-cebu` and `demo-tutoring-davao` use the older template files (fine, the new features are opt-in).
 
+- Light mode not yet checked on my real phone.
+- Carinderia repo: 4 untracked files (`googlecd25d86c76499040.html`, `images/usermanagement*.webp`, `images/waterrefillingvideo.mp4`), and the new "portfolio" entry in `carinderia/.claude/launch.json` is not committed.
+- Output style is still **Learning**. Switch back to Default when I just want the work done.
+
 ## Next three steps
 
-1. Prompt 31 of the course.
-2. Open the live portfolio on my real phone: check the hamburger menu, the blue "you are here" bar, and that project cards are one per row.
-3. In the terminal: try `/context`, `/memory` and `/resume`, and practise Esc on a small change.
+1. Start a **new session** in this folder and prompt 33 of the course ("Read PROGRESS.md and continue from the next step"). Pick the model to match the task.
+2. Open the live portfolio on my real phone: light/dark switch (Menu → "Switch to light mode", close and reopen the browser: it should stay light), hamburger menu, "you are here" bar, one card per row.
+3. In the terminal: try `/context`, `/model`, `/usage` and `/resume`, and practise Esc on a small change.
 
 ## Problems we found (and what fixed them)
 
@@ -45,4 +64,6 @@ Last updated: 2026-12-14. Course: Level 3 (Claude Code power tools), prompts 26�
 - **Disk full** during the first install (`ENOSPC: no space left on device`). The next try worked (14 GB free afterwards). Keep an eye on free space on C:.
 - **Messenger shows only the link** (no preview) even though the Facebook Debugger works: normal for a new `github.io` site; the site itself is fine.
 - **Images slow on phone:** lazy loading on mobile data; they appear after a moment. Not a bug.
+- **Preview opened the wrong site:** a session started in the `carinderia` folder reads `carinderia/.claude/launch.json`, so "portfolio" opened the carinderia site. Fixed by adding a "portfolio" entry there (port 8003, `--directory C:/Users/Yman/portfolio`). Simpler: start the session in the portfolio folder.
+- **Screenshot showed pale colors right after switching theme:** only the 0.2s CSS transition still running. Check the real color with `getComputedStyle`, not a screenshot taken too early.
 - **Never paste login codes, passwords or keys into a chat.** Paste them only where they are asked for (the terminal).
