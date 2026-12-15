@@ -7,8 +7,8 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26�
 
 **Portfolio** (this repo, live at https://ymanej-ux.github.io/portfolio/)
 - Hero: my photo (round, blue ring), "Open to developer roles" status pill, gradient name, grid and glow background, entrance animations
-- Skills in 4 groups; tech tags on every project; bento grid (Pickleball and Template cards are big)
-- 6 projects: Pickleball, Water Refilling (video), Pharmacy POS, Small Business Template (+3 demos), English tutoring landing page, this portfolio
+- Skills in 4 groups; tech tags on every project; bento grid (Pickleball, CE Empanada and Template cards are big)
+- 7 projects: Pickleball, Water Refilling (video), Pharmacy POS, CE Empanada (real business, live site), Small Business Template (+3 demos), English tutoring landing page, this portfolio
 - Header: "E" badge logo + full name, hamburger menu on phones, "you are here" marker (`aria-current`), `--header-height` variable
 - Favicon, Content-Security-Policy, CSS-only scroll reveal, `prefers-reduced-motion` respected
 - **Light / dark mode switch** (lesson 31, `c5601ab`, live): last item of the menu (icon on computers, a row in the phone menu). All colors are CSS variables; `:root[data-theme="light"]` swaps them (contrast checked). `theme.js` loads in `<head>` without `defer` (no flash). I wrote `getStartingTheme()` myself: saved choice → device setting → dark.
