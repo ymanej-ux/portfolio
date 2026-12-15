@@ -1204,3 +1204,6 @@ html:has(.lightbox[open]) {
     padding: var(--space-3);
   }
 }
+
+/* Small tablets: the name may take two lines beside the longer menu, so keep the lines close */
+.logo-text { line-height: 1.15; }

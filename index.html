@@ -19,11 +19,11 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <!-- Title: the blue clickable line on Google and the text on the browser tab.
        Most important words first; about 50-60 characters so Google does not cut it. -->
-  <title>Emmanuel Estorba | Web &amp; App Developer, PHP &amp; MySQL</title>
+  <title>Websites for Small Businesses in Bohol | Emmanuel Estorba</title>
   <!-- Colors the phone's browser bar to match the site -->
   <meta name="theme-color" content="#0f172a">
   <!-- Description: the gray text under the title on Google. About 150 characters. -->
-  <meta name="description" content="Web and app developer in the Philippines. I build business systems with PHP and MySQL: reservations, sales, inventory and reports. Let's work together.">
+  <meta name="description" content="Web developer for small businesses in Bohol and the Philippines. Websites, online menus, sales and inventory systems. Send me a message!">
   <!-- Canonical: tells Google "this is the one official address of this page" -->
   <link rel="canonical" href="https://ymanej-ux.github.io/portfolio/">
   <!-- Points search engines to the list of pages -->
@@ -34,7 +34,7 @@
   <meta property="og:site_name" content="Emmanuel Estorba">
   <meta property="og:url" content="https://ymanej-ux.github.io/portfolio/">
   <meta property="og:title" content="Emmanuel Estorba | Web &amp; App Developer">
-  <meta property="og:description" content="I build practical business systems with PHP and MySQL, from club management to water refilling. Send me a message!">
+  <meta property="og:description" content="I make websites and business systems for small businesses in Bohol and the Philippines. Send me a message!">
   <!-- The share image must be a full https:// address, a PNG or JPG (not SVG), 1200 x 630 px -->
   <meta property="og:image" content="https://ymanej-ux.github.io/portfolio/images/share.png">
   <meta property="og:image:width" content="1200">
@@ -52,7 +52,16 @@
     "name": "Emmanuel Estorba",
     "jobTitle": "Web and App Developer",
     "url": "https://ymanej-ux.github.io/portfolio/",
-    "knowsAbout": ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Web accessibility", "Web development"],
+    "knowsAbout": ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Web accessibility", "Web development", "Small business websites", "SEO"],
+    "makesOffer": {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Websites and business systems for small businesses",
+        "serviceType": "Web development",
+        "areaServed": ["Bohol, Philippines", "Philippines"]
+      }
+    },
     "sameAs": [
       "https://www.linkedin.com/in/emmanuel-estorba-9a7b8242/",
       "https://github.com/ymanej-ux"
@@ -68,7 +77,7 @@
   <!-- Connect the CSS file to this page.
        ?v=2 is a "cache buster": when you change style.css, raise the number (v=3, v=4...)
        so visitors' browsers download the new file instead of using an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <!-- theme.js runs right away (no "defer"), BEFORE the page is drawn,
        so a light-mode visitor never sees a flash of the dark page first. -->
   <script src="theme.js?v=1"></script>
@@ -97,6 +106,7 @@
         </button>
         <ul class="menu-links" id="menu-links">
           <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -153,6 +163,42 @@
         solutions, creating useful applications, and continuously learning
         new technologies to grow as a developer.
       </p>
+    </section>
+
+    <!-- Services: written for business owners, with the words they type on Google -->
+    <section id="services" class="section">
+      <h2>Websites for small businesses</h2>
+      <p>
+        Do you own a small business in Bohol or anywhere in the Philippines?
+        I can make a website that shows your products and prices, and lets
+        customers call or message you in one tap.
+      </p>
+      <p lang="ceb">
+        Naa kay negosyo? Nagahimo ko og website para sa gagmay nga negosyo.
+        Message lang, pwede Bisaya!
+      </p>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Business website</h3>
+          <p>Your own page with photos, location and contact buttons, made for phones first.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Online menu or price list</h3>
+          <p>For food businesses, salons, barbershops and shops. Easy to update when prices change.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Business systems</h3>
+          <p>Sales, inventory, reservations and reports in one place, built with PHP and MySQL.</p>
+        </div>
+        <div class="skill-group">
+          <h3>Google and Facebook ready</h3>
+          <p>Set up so Google can find it, with a nice preview when you share the link on Facebook.</p>
+        </div>
+      </div>
+      <div class="card-links">
+        <a href="#contact" class="button button-primary">Ask about a website</a>
+        <a href="https://ymanej-ux.github.io/ce-empanada/" class="button" target="_blank" rel="noopener">See a live example<span class="visually-hidden">: CE Empanada (opens in a new tab)</span></a>
+      </div>
     </section>
 
     <section id="skills" class="section">
