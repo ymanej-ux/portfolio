@@ -1,7 +1,7 @@
 # PROGRESS.md
 
 Where I am in my web development course, so the next session can continue without re-reading old chats.
-Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26–40.
+Last updated: 2026-12-16. Course: Level 3 (Claude Code power tools), prompts 26–40.
 
 ## What we built
 
@@ -31,6 +31,12 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26�
 - 33: Skills. Made `/new-client-site` in `carinderia/.claude/skills/new-client-site/SKILL.md` (commit `0583068`, not pushed). It asks 6 questions, copies the template to `C:\Users\Yman\demo-<type>-<city>`, fills `site.json` and `menu.json`, checks contrast, tests, and commits. Tried on 2026-12-15 with a real business: CE Empanada (live).
 - 34: Subagents. Three reviewers (accessibility, SEO, phone speed) worked at the same time and reported 11 problems. Fixed the top five: "Remote Web Developer" in the visible text, small thumbnail copies (`*-small.webp`, 1,065 KB → 231 KB), no more page jump while loading (`has-js` is now set on `<html>` by `theme.js`), screenshots stay readable when zoomed in, and the phone menu scrolls on low screens.
 - 35: Safe permissions. Wrote `carinderia/.claude/settings.json`: read-only git commands run without asking; deleting, installing and uploading always ask.
+- 36: Hooks. After Claude edits an HTML, CSS, JS or JSON file in this project, Prettier formats that file automatically. Files: `.claude/settings.json` (turns the hook on), `.claude/hooks/format.mjs` (the script), `.prettierrc.json` (120 characters per line). Prettier 3.10.3 is installed globally (`npm install -g prettier@3.10.3`), so this repo has no `package.json`.
+
+**What I learned about hooks (lesson 36)**
+- A hook is a command that Claude Code runs by itself when something happens. `PostToolUse` = after Claude uses a tool; the matcher `Edit|Write` = only file edits. It does not run when I edit a file myself in VS Code.
+- The first edit of an old file can reformat the whole file. Tested on copies: `contact.js` stays the same, but `index.html` and `style.css` change a lot (big `git diff`). Good habit: format such a file in its own commit first.
+- See the hooks with `/hooks` in the terminal `claude`. Turn all hooks off: `"disableAllHooks": true` in `.claude/settings.local.json`.
 
 **What I learned about permissions (lesson 35)**
 - Order: deny, then ask, then allow. An ask rule wins even if another file allows the same command.
@@ -70,7 +76,7 @@ Last updated: 2026-12-15. Course: Level 3 (Claude Code power tools), prompts 26�
 ## Next three steps
 
 1. ~~Start a new session and prompt 33~~ Done 2026-12-15. In that session Claude checked the **live** site at phone width (375px) in its browser: one card per row, page not wider than the screen, hamburger menu opens, light/dark switch works and is remembered after reload, no Console errors. (A real phone is still the final test, see step 2.)
-1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Prompt 35 done too. Next: prompt 36 of the course.
+1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Prompts 35 and 36 done too. Next: prompt 37 of the course.
 2. Open the live portfolio on my real phone: light/dark switch (Menu → "Switch to light mode", close and reopen the browser: it should stay light), hamburger menu, "you are here" bar, one card per row.
 3. In the terminal: try `/context`, `/model`, `/usage` and `/resume`, and practise Esc on a small change.
 
