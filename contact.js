@@ -65,8 +65,21 @@ function setStatus(text, type) {
   statusBox.className = "form-status" + (type ? " is-" + type : "");
 }
 
+const SEND_TIMEOUT = 15000; // 15 seconds
+const buttonText = submitButton.textContent;
+let sending = false;
+
+// We do not use button.disabled: it throws keyboard users back to the top of the page.
+// aria-disabled tells screen readers the same thing, and the button keeps the focus.
+function setSending(on) {
+  sending = on;
+  submitButton.setAttribute("aria-disabled", String(on));
+  submitButton.textContent = on ? "Sending…" : buttonText;
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (sending) return; // a second click or Enter while sending does nothing
 
   // Check every field (to show all errors at once), then move the cursor to the first problem.
   const results = fields.map(checkField);
@@ -82,14 +95,19 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  submitButton.disabled = true;
+  setSending(true);
   setStatus("Sending…", "");
+
+  // Slow or lost connection: stop waiting after SEND_TIMEOUT, so the visitor is never stuck on "Sending…"
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT);
 
   try {
     const response = await fetch(form.action, {
       method: "POST",
       headers: { Accept: "application/json" },
       body: new FormData(form),
+      signal: controller.signal,
     });
     const result = await response.json();
 
@@ -101,8 +119,17 @@ form.addEventListener("submit", async (event) => {
     }
   } catch (error) {
     console.error("Contact form error:", error);
-    setStatus("Sorry, your message could not be sent. Please try again, or reach me on LinkedIn.", "error");
+    if (controller.signal.aborted) {
+      // We stopped waiting, so we cannot know if the message arrived. Say so honestly.
+      setStatus(
+        "This is taking too long, so I can't tell if your message was sent. Please check your internet and try again, or reach me on LinkedIn.",
+        "error",
+      );
+    } else {
+      setStatus("Sorry, your message could not be sent. Please try again, or reach me on LinkedIn.", "error");
+    }
   } finally {
-    submitButton.disabled = false;
+    clearTimeout(timer);
+    setSending(false);
   }
 });
