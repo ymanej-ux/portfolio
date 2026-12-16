@@ -1,24 +1,24 @@
 /* ===== Colors, sizes and spacing we reuse everywhere (CSS variables) ===== */
 :root {
-  --bg: #0f172a;          /* dark navy background */
-  --bg-light: #1e293b;    /* slightly lighter, for cards */
-  --text: #e2e8f0;        /* main text */
-  --muted: #94a3b8;       /* softer gray text */
-  --accent: #38bdf8;      /* bright blue for highlights */
-  --accent-hover: #7dd3fc;        /* lighter blue: primary button hover */
-  --tag-text: #7dd3fc;            /* light blue: 9:1 contrast on the card */
-  --border: #334155;              /* thin borders around cards and screenshots */
-  --border-strong: #64748b;       /* input boxes and round buttons: 3:1 or more */
-  --border-control: #475569;      /* menu and theme buttons: 3:1 against the background */
-  --navbar-bg: rgba(15, 23, 42, 0.85);   /* see-through header on computers */
-  --overlay: rgba(15, 23, 42, 0.72);     /* dark layer behind the "+12" label */
-  --backdrop: rgba(2, 6, 23, 0.92);      /* behind the big screenshot (lightbox) */
+  --bg: #0f172a; /* dark navy background */
+  --bg-light: #1e293b; /* slightly lighter, for cards */
+  --text: #e2e8f0; /* main text */
+  --muted: #94a3b8; /* softer gray text */
+  --accent: #38bdf8; /* bright blue for highlights */
+  --accent-hover: #7dd3fc; /* lighter blue: primary button hover */
+  --tag-text: #7dd3fc; /* light blue: 9:1 contrast on the card */
+  --border: #334155; /* thin borders around cards and screenshots */
+  --border-strong: #64748b; /* input boxes and round buttons: 3:1 or more */
+  --border-control: #475569; /* menu and theme buttons: 3:1 against the background */
+  --navbar-bg: rgba(15, 23, 42, 0.85); /* see-through header on computers */
+  --overlay: rgba(15, 23, 42, 0.72); /* dark layer behind the "+12" label */
+  --backdrop: rgba(2, 6, 23, 0.92); /* behind the big screenshot (lightbox) */
   --grid-line: rgba(148, 163, 184, 0.07); /* faint grid lines in the hero */
   --shadow: rgba(0, 0, 0, 0.4);
-  --error: #fca5a5;               /* soft red, readable on the dark background */
+  --error: #fca5a5; /* soft red, readable on the dark background */
   --error-border: #f87171;
   --success: #86efac;
-  --radius: 12px;         /* rounded corners */
+  --radius: 12px; /* rounded corners */
 
   /* Tells the browser this page is dark, so scrollbars and form controls are dark too */
   color-scheme: dark;
@@ -31,16 +31,16 @@
   --header-height: 80px;
 
   /* Spacing scale (8px steps). Only use these values for margin, padding and gap. */
-  --space-1: 0.5rem;   /*  8px */
-  --space-2: 1rem;     /* 16px */
-  --space-3: 1.5rem;   /* 24px */
-  --space-4: 2rem;     /* 32px */
-  --space-5: 3rem;     /* 48px */
-  --space-6: 4rem;     /* 64px */
+  --space-1: 0.5rem; /*  8px */
+  --space-2: 1rem; /* 16px */
+  --space-3: 1.5rem; /* 24px */
+  --space-4: 2rem; /* 32px */
+  --space-5: 3rem; /* 48px */
+  --space-6: 4rem; /* 64px */
 
   /* Type scale: each step is about 1.25x bigger than the one before */
-  --text-sm: 1rem;         /* 16px: the smallest text on the site, still easy to read for older eyes */
-  --text-base: 1.0625rem;  /* 17px body text */
+  --text-sm: 1rem; /* 16px: the smallest text on the site, still easy to read for older eyes */
+  --text-base: 1.0625rem; /* 17px body text */
   --text-lg: 1.25rem;
   --text-xl: 1.6rem;
   --text-2xl: 2.25rem;
@@ -55,7 +55,7 @@
   --bg-light: #ffffff;
   --text: #0f172a;
   --muted: #475569;
-  --accent: #0369a1;        /* darker blue: the bright one is too pale on white */
+  --accent: #0369a1; /* darker blue: the bright one is too pale on white */
   --accent-hover: #075985;
   --tag-text: #075985;
   --border: #e2e8f0;
@@ -81,7 +81,7 @@
 
 html {
   scroll-behavior: smooth; /* smooth scroll when clicking menu links */
-  -webkit-text-size-adjust: 100%;  /* stop phones from making text bigger on their own when turned sideways */
+  -webkit-text-size-adjust: 100%; /* stop phones from making text bigger on their own when turned sideways */
   text-size-adjust: 100%;
 }
 
@@ -101,14 +101,24 @@ html {
    so it only runs for people who did NOT ask for less motion.
    We move things with "translate" (not "transform"), so the card hover lift (transform) still works. */
 @keyframes rise-in {
-  from { opacity: 0; translate: 0 var(--space-2); }
-  to   { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 var(--space-2);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* The green dot "pings" 3 times when the page opens, then stays still */
 @keyframes ping {
-  from { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
-  to   { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  from {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -116,12 +126,24 @@ html {
   .hero > * {
     animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .hero > :nth-child(2) { animation-delay: 0.08s; }
-  .hero > :nth-child(3) { animation-delay: 0.16s; }
-  .hero > :nth-child(4) { animation-delay: 0.24s; }
-  .hero > :nth-child(5) { animation-delay: 0.32s; }
-  .hero > :nth-child(6) { animation-delay: 0.4s; }
-  .hero > :nth-child(7) { animation-delay: 0.48s; }
+  .hero > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .hero > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .hero > :nth-child(6) {
+    animation-delay: 0.4s;
+  }
+  .hero > :nth-child(7) {
+    animation-delay: 0.48s;
+  }
 
   .status-dot {
     animation: ping 1.5s ease-out 0.8s 3;
@@ -153,16 +175,23 @@ img {
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   font-size: var(--text-base);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   line-height: 1.2;
-  letter-spacing: -0.02em;  /* big text looks better slightly tighter */
+  letter-spacing: -0.02em; /* big text looks better slightly tighter */
 }
 
 a {
@@ -221,10 +250,10 @@ main:focus {
 
 /* ===== Navigation bar ===== */
 .navbar {
-  position: sticky;   /* stays at the top when you scroll */
+  position: sticky; /* stays at the top when you scroll */
   top: 0;
   background: var(--navbar-bg);
-  backdrop-filter: blur(10px);   /* blurs the text behind, so the menu stays readable */
+  backdrop-filter: blur(10px); /* blurs the text behind, so the menu stays readable */
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--bg-light);
   z-index: 10;
@@ -240,7 +269,9 @@ section[id] {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: calc(var(--header-height) - 1px);   /* the header's height comes from the variable (minus the 1px bottom border) */
+  min-height: calc(
+    var(--header-height) - 1px
+  ); /* the header's height comes from the variable (minus the 1px bottom border) */
 }
 
 /* Logo: blue "E" badge + name. Bigger than before, so it reads like a brand. */
@@ -260,7 +291,9 @@ section[id] {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 0 18px rgba(56, 189, 248, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.35),
+    0 0 18px rgba(56, 189, 248, 0.25);
 }
 
 .logo-last {
@@ -279,7 +312,7 @@ section[id] {
 .navbar nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;        /* big enough for a thumb to tap (Google suggests 48px) */
+  min-height: 48px; /* big enough for a thumb to tap (Google suggests 48px) */
   padding: 0 var(--space-1);
   color: var(--muted);
   font-size: var(--text-sm);
@@ -330,9 +363,15 @@ section[id] {
 }
 
 /* Show the sun in dark mode (click = go light), the moon in light mode (click = go dark) */
-.theme-icon-moon { display: none; }
-[data-theme="light"] .theme-icon-sun { display: none; }
-[data-theme="light"] .theme-icon-moon { display: block; }
+.theme-icon-moon {
+  display: none;
+}
+[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+[data-theme="light"] .theme-icon-moon {
+  display: block;
+}
 
 .theme-toggle:focus-visible {
   outline: 3px solid var(--accent);
@@ -368,7 +407,7 @@ section[id] {
   text-align: center;
   padding: var(--space-6) var(--space-4);
   position: relative;
-  isolation: isolate;   /* keeps the glow and grid (z-index -1) behind the text, but inside the hero */
+  isolation: isolate; /* keeps the glow and grid (z-index -1) behind the text, but inside the hero */
   overflow: hidden;
 }
 
@@ -409,7 +448,7 @@ section[id] {
     0 0 0 6px rgba(56, 189, 248, 0.15),
     0 0 48px rgba(56, 189, 248, 0.3);
   margin-bottom: var(--space-3);
-  background: var(--bg-light);   /* shows while the photo is loading */
+  background: var(--bg-light); /* shows while the photo is loading */
 }
 
 @media (max-width: 700px) {
@@ -437,7 +476,7 @@ section[id] {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #4ade80;   /* green = available */
+  background: #4ade80; /* green = available */
 }
 
 /* The name fades from white to the accent blue. Both ends pass contrast easily on the dark navy. */
@@ -478,7 +517,7 @@ section[id] {
 .hero-tagline {
   color: var(--muted);
   font-size: var(--text-lg);
-  max-width: 34rem;   /* short lines are easier to read */
+  max-width: 34rem; /* short lines are easier to read */
   margin-bottom: var(--space-4);
 }
 
@@ -494,13 +533,15 @@ section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;        /* easy to tap with a thumb */
+  min-height: 48px; /* easy to tap with a thumb */
   padding: 0.75rem var(--space-4);
   border: 2px solid var(--accent);
   border-radius: var(--radius);
   color: var(--accent);
   font-weight: 600;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 /* Primary button: filled, for the ONE most important action */
@@ -526,7 +567,7 @@ section[id] {
 .section {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4);  /* 48px top and bottom = 96px between sections */
+  padding: var(--space-5) var(--space-4); /* 48px top and bottom = 96px between sections */
 }
 
 .section h2 {
@@ -534,7 +575,8 @@ section[id] {
   margin-bottom: var(--space-4);
 }
 
-.section h2::after {          /* small blue line under each heading */
+.section h2::after {
+  /* small blue line under each heading */
   content: "";
   display: block;
   width: 60px;
@@ -546,7 +588,7 @@ section[id] {
 
 .section p {
   color: var(--muted);
-  max-width: 65ch;   /* about 65 characters per line: easy to read */
+  max-width: 65ch; /* about 65 characters per line: easy to read */
   margin-bottom: var(--space-3);
 }
 
@@ -562,7 +604,7 @@ section[id] {
   background: var(--bg);
   font-size: var(--text-sm);
   padding: var(--space-1) var(--space-2);
-  border-radius: 999px;   /* pill shape */
+  border-radius: 999px; /* pill shape */
 }
 
 /* Skill groups: 1 column on phones, 2 x 2 from tablets up
@@ -573,11 +615,13 @@ section[id] {
 }
 
 @media (min-width: 560px) {
-  .skill-groups { grid-template-columns: repeat(2, 1fr); }
+  .skill-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .skill-groups .skills li {
-  white-space: nowrap;   /* never break "Responsive design" in the middle of the pill */
+  white-space: nowrap; /* never break "Responsive design" in the middle of the pill */
 }
 
 .skill-group {
@@ -621,7 +665,7 @@ section[id] {
 /* ===== Project cards ===== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* two wide cards per row */
+  grid-template-columns: repeat(2, 1fr); /* two wide cards per row */
   gap: var(--space-3);
 }
 
@@ -630,11 +674,13 @@ section[id] {
   padding: var(--space-4);
   border-radius: var(--radius);
   border: 1px solid transparent;
-  transition: transform 0.2s, border-color 0.2s;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
 }
 
 .card-wide {
-  grid-column: 1 / -1;   /* this card stretches across both columns */
+  grid-column: 1 / -1; /* this card stretches across both columns */
 }
 
 /* ===== Bento grid: featured projects are big =====
@@ -647,14 +693,14 @@ section[id] {
 @media (min-width: 900px) {
   .card-featured {
     display: grid;
-    grid-template-columns: 5fr 4fr;   /* text column wide enough for about 50 letters per line */
+    grid-template-columns: 5fr 4fr; /* text column wide enough for about 50 letters per line */
     column-gap: var(--space-4);
     align-content: start;
   }
 
   .card-featured > .gallery {
     grid-column: 1;
-    grid-row: 1 / span 8;   /* stays on the left, next to all the text */
+    grid-row: 1 / span 8; /* stays on the left, next to all the text */
     margin-bottom: 0;
     align-self: start;
   }
@@ -672,7 +718,7 @@ section[id] {
 /* Only on devices with a real mouse. On phones, "hover" gets stuck after a tap. */
 @media (hover: hover) {
   .card:hover {
-    transform: translateY(-4px);   /* lifts up a little */
+    transform: translateY(-4px); /* lifts up a little */
     border-color: var(--accent);
   }
 }
@@ -688,24 +734,24 @@ section[id] {
 
 .gallery-item {
   display: block;
-  aspect-ratio: 16 / 10;        /* all thumbnails the same shape, whatever the screenshot size */
+  aspect-ratio: 16 / 10; /* all thumbnails the same shape, whatever the screenshot size */
   overflow: hidden;
   border-radius: calc(var(--radius) - 4px);
   border: 1px solid var(--border);
-  background: var(--bg);        /* shows while the image is still loading */
+  background: var(--bg); /* shows while the image is still loading */
   cursor: zoom-in;
 }
 
 .gallery-item:first-child {
-  grid-column: 1 / -1;          /* the first screenshot spans the whole row */
+  grid-column: 1 / -1; /* the first screenshot spans the whole row */
   aspect-ratio: auto;
 }
 
 .gallery-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;            /* fill the thumbnail box, cut the edges if needed */
-  object-position: top left;    /* keep the top-left of the screen: menus and titles live there */
+  object-fit: cover; /* fill the thumbnail box, cut the edges if needed */
+  object-position: top left; /* keep the top-left of the screen: menus and titles live there */
 }
 
 /* Show only 1 big + 3 thumbnails (one full row) in the card; the rest are seen in the lightbox */
@@ -756,7 +802,7 @@ section[id] {
   color: var(--text);
   max-width: 100vw;
   max-height: 100vh;
-  overflow: auto;   /* lets people scroll when the screenshot is taller than the screen */
+  overflow: auto; /* lets people scroll when the screenshot is taller than the screen */
 }
 
 .lightbox::backdrop {
@@ -801,7 +847,7 @@ html:has(.lightbox[open]) {
 
 .lightbox-btn {
   position: fixed;
-  width: 48px;                 /* tap target */
+  width: 48px; /* tap target */
   height: 48px;
   display: grid;
   place-items: center;
@@ -827,9 +873,20 @@ html:has(.lightbox[open]) {
   }
 }
 
-.lightbox-close { top: var(--space-2); right: var(--space-2); }
-.lightbox-prev  { left: var(--space-2);  top: 50%; transform: translateY(-50%); }
-.lightbox-next  { right: var(--space-2); top: 50%; transform: translateY(-50%); }
+.lightbox-close {
+  top: var(--space-2);
+  right: var(--space-2);
+}
+.lightbox-prev {
+  left: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox-next {
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+}
 
 /* Only one screenshot: no previous/next buttons */
 .lightbox.is-single .lightbox-prev,
@@ -856,8 +913,12 @@ html:has(.lightbox[open]) {
     transform: none;
   }
 
-  .lightbox-prev { left: calc(50% - 64px); }
-  .lightbox-next { right: calc(50% - 64px); }
+  .lightbox-prev {
+    left: calc(50% - 64px);
+  }
+  .lightbox-next {
+    right: calc(50% - 64px);
+  }
 }
 
 /* Low screens and people who zoom in: keep the screenshot as wide as possible and scroll,
@@ -868,7 +929,7 @@ html:has(.lightbox[open]) {
   }
 
   .lightbox-figure {
-    padding-bottom: 6rem;   /* room for the previous/next buttons */
+    padding-bottom: 6rem; /* room for the previous/next buttons */
   }
 }
 
@@ -930,10 +991,10 @@ html:has(.lightbox[open]) {
 .field input,
 .field textarea {
   width: 100%;
-  min-height: 48px;          /* easy to tap */
+  min-height: 48px; /* easy to tap */
   padding: 0.75rem var(--space-2);
-  font: inherit;             /* inputs don't use the page font by default */
-  font-size: 1rem;           /* 16px or more: stops iPhones from zooming in on tap */
+  font: inherit; /* inputs don't use the page font by default */
+  font-size: 1rem; /* 16px or more: stops iPhones from zooming in on tap */
   color: var(--text);
   background: var(--bg);
   border: 2px solid var(--border-strong); /* 3:1 contrast or more, so people with weak eyesight can see the box edges */
@@ -983,8 +1044,12 @@ html:has(.lightbox[open]) {
   font-weight: 600;
 }
 
-.section .form-status.is-success { color: var(--success); }
-.section .form-status.is-error   { color: var(--error); }
+.section .form-status.is-success {
+  color: var(--success);
+}
+.section .form-status.is-error {
+  color: var(--error);
+}
 
 /* Hidden from people, but still in the form for spam bots to fall into */
 .honeypot {
@@ -1026,7 +1091,7 @@ html:has(.lightbox[open]) {
   }
 
   :root {
-    --header-height: 64px;   /* shorter header on phones; scroll-margin-top follows automatically */
+    --header-height: 64px; /* shorter header on phones; scroll-margin-top follows automatically */
   }
 
   .navbar-inner {
@@ -1065,7 +1130,7 @@ html:has(.lightbox[open]) {
     font-weight: 600;
     color: var(--text);
     background: var(--bg-light);
-    border: 1px solid var(--border-control);   /* 3:1 against the background */
+    border: 1px solid var(--border-control); /* 3:1 against the background */
     border-radius: 10px;
     cursor: pointer;
   }
@@ -1079,7 +1144,9 @@ html:has(.lightbox[open]) {
     height: 2px;
     background: currentColor;
     border-radius: 2px;
-    transition: transform 0.2s, background-color 0.2s;
+    transition:
+      transform 0.2s,
+      background-color 0.2s;
   }
 
   .menu-icon {
@@ -1093,13 +1160,23 @@ html:has(.lightbox[open]) {
     left: 0;
   }
 
-  .menu-icon::before { top: -6px; }
-  .menu-icon::after { top: 6px; }
+  .menu-icon::before {
+    top: -6px;
+  }
+  .menu-icon::after {
+    top: 6px;
+  }
 
   /* Open: the three lines turn into an X */
-  .menu-open .menu-icon { background: transparent; }
-  .menu-open .menu-icon::before { transform: translateY(6px) rotate(45deg); }
-  .menu-open .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+  .menu-open .menu-icon {
+    background: transparent;
+  }
+  .menu-open .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .menu-open .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
 
   /* The links drop down as a panel under the header */
   .has-js .menu-links {
@@ -1179,7 +1256,7 @@ html:has(.lightbox[open]) {
   }
 
   .logo {
-    white-space: nowrap;   /* keep the name on one line */
+    white-space: nowrap; /* keep the name on one line */
   }
 }
 
@@ -1193,7 +1270,7 @@ html:has(.lightbox[open]) {
 /* Phones (continued): hero, buttons and project cards */
 @media (max-width: 700px) {
   .hero {
-    min-height: auto;   /* don't force a tall empty hero on short phone screens */
+    min-height: auto; /* don't force a tall empty hero on short phone screens */
     padding: var(--space-5) var(--space-3);
   }
 
@@ -1212,7 +1289,7 @@ html:has(.lightbox[open]) {
   }
 
   .cards {
-    grid-template-columns: 1fr;   /* one card per row on phones */
+    grid-template-columns: 1fr; /* one card per row on phones */
   }
 
   .card,
@@ -1222,4 +1299,6 @@ html:has(.lightbox[open]) {
 }
 
 /* Small tablets: the name may take two lines beside the longer menu, so keep the lines close */
-.logo-text { line-height: 1.15; }
+.logo-text {
+  line-height: 1.15;
+}

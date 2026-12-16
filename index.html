@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Content-Security-Policy: the list of places this page is ALLOWED to load things from.
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Content-Security-Policy: the list of places this page is ALLOWED to load things from.
        If someone ever sneaks a script from another website into this page, the browser refuses to run it.
          default-src 'self'      everything comes from this website, unless a rule below says otherwise
          connect-src / form-action  the contact form may send to Web3Forms (and show its thank-you page)
@@ -11,472 +11,971 @@
          object-src 'none'       no old plugins (Flash, Java)
          base-uri 'self'         nobody can change where relative links point to
        If you add something from another website later (a font, a map, a video), add its address here. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com https://web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-  <!-- Icons: the small picture on the browser tab, in bookmarks and on Google results -->
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- The icon when someone adds the site to their iPhone home screen -->
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <!-- Title: the blue clickable line on Google and the text on the browser tab.
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com https://web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"
+    />
+    <!-- Icons: the small picture on the browser tab, in bookmarks and on Google results -->
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!-- The icon when someone adds the site to their iPhone home screen -->
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <!-- Title: the blue clickable line on Google and the text on the browser tab.
        Most important words first; about 50-60 characters so Google does not cut it. -->
-  <title>Remote Web Developer for Small Businesses | Emmanuel Estorba</title>
-  <!-- Colors the phone's browser bar to match the site -->
-  <meta name="theme-color" content="#0f172a">
-  <!-- Description: the gray text under the title on Google. About 150 characters. -->
-  <meta name="description" content="Remote web developer in the Philippines. I build websites and PHP/MySQL business systems for small businesses worldwide. Send me a message!">
-  <!-- Canonical: tells Google "this is the one official address of this page" -->
-  <link rel="canonical" href="https://ymanej-ux.github.io/portfolio/">
-  <!-- Points search engines to the list of pages -->
-  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+    <title>Remote Web Developer for Small Businesses | Emmanuel Estorba</title>
+    <!-- Colors the phone's browser bar to match the site -->
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Description: the gray text under the title on Google. About 150 characters. -->
+    <meta
+      name="description"
+      content="Remote web developer in the Philippines. I build websites and PHP/MySQL business systems for small businesses worldwide. Send me a message!"
+    />
+    <!-- Canonical: tells Google "this is the one official address of this page" -->
+    <link rel="canonical" href="https://ymanej-ux.github.io/portfolio/" />
+    <!-- Points search engines to the list of pages -->
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
 
-  <!-- ===== Open Graph: the preview card on Facebook, Messenger, LinkedIn and Viber ===== -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Emmanuel Estorba">
-  <meta property="og:url" content="https://ymanej-ux.github.io/portfolio/">
-  <meta property="og:title" content="Emmanuel Estorba | Web &amp; App Developer">
-  <meta property="og:description" content="I build websites and business systems for small businesses, working remotely with clients anywhere. Send me a message!">
-  <!-- The share image must be a full https:// address, a PNG or JPG (not SVG), 1200 x 630 px -->
-  <meta property="og:image" content="https://ymanej-ux.github.io/portfolio/images/share.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Emmanuel Estorba, Web and App Developer. PHP, MySQL, HTML, CSS.">
-  <meta property="og:locale" content="en_PH">
-  <!-- Same big preview card on X (Twitter) -->
-  <meta name="twitter:card" content="summary_large_image">
+    <!-- ===== Open Graph: the preview card on Facebook, Messenger, LinkedIn and Viber ===== -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Emmanuel Estorba" />
+    <meta property="og:url" content="https://ymanej-ux.github.io/portfolio/" />
+    <meta property="og:title" content="Emmanuel Estorba | Web &amp; App Developer" />
+    <meta
+      property="og:description"
+      content="I build websites and business systems for small businesses, working remotely with clients anywhere. Send me a message!"
+    />
+    <!-- The share image must be a full https:// address, a PNG or JPG (not SVG), 1200 x 630 px -->
+    <meta property="og:image" content="https://ymanej-ux.github.io/portfolio/images/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Emmanuel Estorba, Web and App Developer. PHP, MySQL, HTML, CSS." />
+    <meta property="og:locale" content="en_PH" />
+    <!-- Same big preview card on X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Structured data: tells Google in its own language who this page is about -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Emmanuel Estorba",
-    "jobTitle": "Web and App Developer",
-    "url": "https://ymanej-ux.github.io/portfolio/",
-    "knowsAbout": ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Web accessibility", "Web development", "Small business websites", "SEO"],
-    "makesOffer": {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Websites and business systems for small businesses",
-        "serviceType": "Web development",
-        "areaServed": "Worldwide"
+    <!-- Structured data: tells Google in its own language who this page is about -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Emmanuel Estorba",
+        "jobTitle": "Web and App Developer",
+        "url": "https://ymanej-ux.github.io/portfolio/",
+        "knowsAbout": [
+          "PHP",
+          "MySQL",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Web accessibility",
+          "Web development",
+          "Small business websites",
+          "SEO"
+        ],
+        "makesOffer": {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Websites and business systems for small businesses",
+            "serviceType": "Web development",
+            "areaServed": "Worldwide"
+          }
+        },
+        "sameAs": ["https://www.linkedin.com/in/emmanuel-estorba-9a7b8242/", "https://github.com/ymanej-ux"]
       }
-    },
-    "sameAs": [
-      "https://www.linkedin.com/in/emmanuel-estorba-9a7b8242/",
-      "https://github.com/ymanej-ux"
-    ]
-  }
-  </script>
-  <!--
+    </script>
+    <!--
     When you add images later, write them like this:
     <img src="images/project.webp" alt="What the image shows"
          width="800" height="500" loading="lazy" decoding="async">
     Do NOT use loading="lazy" on an image at the very top of the page.
   -->
-  <!-- Connect the CSS file to this page.
+    <!-- Connect the CSS file to this page.
        ?v=2 is a "cache buster": when you change style.css, raise the number (v=3, v=4...)
        so visitors' browsers download the new file instead of using an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=17">
-  <!-- theme.js runs right away (no "defer"), BEFORE the page is drawn,
+    <link rel="stylesheet" href="style.css?v=17" />
+    <!-- theme.js runs right away (no "defer"), BEFORE the page is drawn,
        so a light-mode visitor never sees a flash of the dark page first. -->
-  <script src="theme.js?v=2"></script>
-</head>
-<body>
+    <script src="theme.js?v=2"></script>
+  </head>
+  <body>
+    <!-- Skip link: hidden until a keyboard user presses Tab. Lets them jump past the menu. -->
+    <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- Skip link: hidden until a keyboard user presses Tab. Lets them jump past the menu. -->
-  <a href="#main" class="skip-link">Skip to main content</a>
-
-  <!-- Top navigation bar -->
-  <header class="navbar">
-    <!-- .container keeps the navbar lined up with the page content -->
-    <div class="container navbar-inner">
-      <!-- Logo: the blue "E" badge (same picture as the favicon) + my name -->
-      <a href="#main" class="logo">
-        <img class="logo-mark" src="favicon.svg" alt="" width="40" height="40">
-        <span class="logo-text">Emmanuel <span class="logo-last">Estorba</span></span>
-      </a>
-      <!-- aria-label: screen readers announce this as "Main navigation" -->
-      <nav aria-label="Main">
-        <!-- Hamburger button: only shown on phones (see style.css). nav.js opens and closes the menu.
+    <!-- Top navigation bar -->
+    <header class="navbar">
+      <!-- .container keeps the navbar lined up with the page content -->
+      <div class="container navbar-inner">
+        <!-- Logo: the blue "E" badge (same picture as the favicon) + my name -->
+        <a href="#main" class="logo">
+          <img class="logo-mark" src="favicon.svg" alt="" width="40" height="40" />
+          <span class="logo-text">Emmanuel <span class="logo-last">Estorba</span></span>
+        </a>
+        <!-- aria-label: screen readers announce this as "Main navigation" -->
+        <nav aria-label="Main">
+          <!-- Hamburger button: only shown on phones (see style.css). nav.js opens and closes the menu.
              aria-expanded tells screen readers if the menu is open. -->
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links">
-          <span class="menu-icon" aria-hidden="true"></span>
-          <span class="menu-label">Menu</span>
-        </button>
-        <ul class="menu-links" id="menu-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <!-- Light / dark switch. theme.js shows it (removes "hidden") and changes the words.
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links">
+            <span class="menu-icon" aria-hidden="true"></span>
+            <span class="menu-label">Menu</span>
+          </button>
+          <ul class="menu-links" id="menu-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <!-- Light / dark switch. theme.js shows it (removes "hidden") and changes the words.
                Without JavaScript it stays hidden, because it could not work anyway. -->
-          <li class="theme-item" hidden>
-            <button class="theme-toggle" type="button">
-              <!-- Sun: shown in dark mode -->
-              <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-              </svg>
-              <!-- Moon: shown in light mode -->
-              <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-              </svg>
-              <span class="theme-label">Switch to light mode</span>
-            </button>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+            <li class="theme-item" hidden>
+              <button class="theme-toggle" type="button">
+                <!-- Sun: shown in dark mode -->
+                <svg
+                  class="theme-icon-sun"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                  />
+                </svg>
+                <!-- Moon: shown in light mode -->
+                <svg
+                  class="theme-icon-moon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+                <span class="theme-label">Switch to light mode</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-  <!-- All the page content is inside <main>, so screen reader users can jump straight to it.
+    <!-- All the page content is inside <main>, so screen reader users can jump straight to it.
        tabindex="-1" lets the skip link move the keyboard focus here. -->
-  <main id="main" tabindex="-1">
+    <main id="main" tabindex="-1">
+      <!-- Big intro section -->
+      <section class="hero">
+        <!-- My photo: at the top of the page, so NO loading="lazy" (it should load right away) -->
+        <img
+          class="hero-photo"
+          src="images/emmanuel.webp"
+          alt="Photo of Emmanuel Estorba"
+          width="320"
+          height="320"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <!-- Status pill: tells visitors right away that I am looking for work -->
+        <p class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>Open to developer roles and projects
+        </p>
+        <p class="hero-hello">Hello, I'm</p>
+        <h1><span class="gradient-text">Emmanuel Estorba</span></h1>
+        <p class="hero-role">Remote Web Developer for Small Businesses</p>
+        <p class="hero-tagline">
+          I build practical systems for real businesses, from club management to water refilling, using PHP and MySQL.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="button button-primary">See my work</a>
+          <a href="#contact" class="button">Contact me</a>
+        </div>
+      </section>
 
-  <!-- Big intro section -->
-  <section class="hero">
-    <!-- My photo: at the top of the page, so NO loading="lazy" (it should load right away) -->
-    <img class="hero-photo" src="images/emmanuel.webp" alt="Photo of Emmanuel Estorba" width="320" height="320" fetchpriority="high" decoding="async">
-    <!-- Status pill: tells visitors right away that I am looking for work -->
-    <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open to developer roles and projects</p>
-    <p class="hero-hello">Hello, I'm</p>
-    <h1><span class="gradient-text">Emmanuel Estorba</span></h1>
-    <p class="hero-role">Remote Web Developer for Small Businesses</p>
-    <p class="hero-tagline">
-      I build practical systems for real businesses, from club management
-      to water refilling, using PHP and MySQL.
-    </p>
-    <div class="hero-buttons">
-      <a href="#projects" class="button button-primary">See my work</a>
-      <a href="#contact" class="button">Contact me</a>
-    </div>
-  </section>
+      <section id="about" class="section">
+        <h2>About Me</h2>
+        <p>
+          I'm a remote web developer in the Philippines. I build websites and PHP and MySQL business systems for small
+          businesses. Before this, I worked remotely with US clients for nine years in data research and administration,
+          so I care about accurate records, clear reports and finishing on time.
+        </p>
+      </section>
 
-    <section id="about" class="section">
-      <h2>About Me</h2>
-      <p>
-        I'm a remote web developer in the Philippines. I build websites and
-        PHP and MySQL business systems for small businesses. Before this, I
-        worked remotely with US clients for nine years in data research and
-        administration, so I care about accurate records, clear reports and
-        finishing on time.
-      </p>
-    </section>
+      <!-- Services: written for business owners, with the words they type on Google -->
+      <section id="services" class="section">
+        <h2>Websites and systems for small businesses</h2>
+        <p>
+          Do you run a small business? I can build the website your customers see and the system your team uses every
+          day. I'm based in the Philippines and work online with clients anywhere, in English.
+        </p>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Business systems</h3>
+            <p>Sales, inventory, bookings, payments and reports in one place, built with PHP and MySQL.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Business websites</h3>
+            <p>Your own site with photos, location and contact buttons, made for phones first.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Online menus and price lists</h3>
+            <p>For cafes, salons, barbershops and shops. Easy to update when prices change.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Ready for Google and sharing</h3>
+            <p>Set up so search engines can find it, with a nice preview when you share the link.</p>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="#contact" class="button button-primary">Tell me about your project</a>
+          <a href="https://ce-empanada.pages.dev/" class="button" target="_blank" rel="noopener"
+            >See a live example<span class="visually-hidden">: CE Empanada (opens in a new tab)</span></a
+          >
+        </div>
+      </section>
 
-    <!-- Services: written for business owners, with the words they type on Google -->
-    <section id="services" class="section">
-      <h2>Websites and systems for small businesses</h2>
-      <p>
-        Do you run a small business? I can build the website your customers
-        see and the system your team uses every day. I'm based in the
-        Philippines and work online with clients anywhere, in English.
-      </p>
-      <div class="skill-groups">
-        <div class="skill-group">
-          <h3>Business systems</h3>
-          <p>Sales, inventory, bookings, payments and reports in one place, built with PHP and MySQL.</p>
+      <section id="skills" class="section">
+        <h2>Skills</h2>
+        <!-- Skills in groups. To add a skill, add an <li> to the right group. -->
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <ul class="skills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Responsive design</li>
+              <li>Accessibility (WCAG)</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Backend &amp; data</h3>
+            <ul class="skills">
+              <li>PHP</li>
+              <li>MySQL</li>
+              <li>JSON</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Desktop apps</h3>
+            <ul class="skills">
+              <li>Visual FoxPro 9 SP2</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Tools &amp; publishing</h3>
+            <ul class="skills">
+              <li>Git &amp; GitHub</li>
+              <li>GitHub Pages</li>
+              <li>SEO</li>
+            </ul>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>Business websites</h3>
-          <p>Your own site with photos, location and contact buttons, made for phones first.</p>
-        </div>
-        <div class="skill-group">
-          <h3>Online menus and price lists</h3>
-          <p>For cafes, salons, barbershops and shops. Easy to update when prices change.</p>
-        </div>
-        <div class="skill-group">
-          <h3>Ready for Google and sharing</h3>
-          <p>Set up so search engines can find it, with a nice preview when you share the link.</p>
-        </div>
-      </div>
-      <div class="card-links">
-        <a href="#contact" class="button button-primary">Tell me about your project</a>
-        <a href="https://ce-empanada.pages.dev/" class="button" target="_blank" rel="noopener">See a live example<span class="visually-hidden">: CE Empanada (opens in a new tab)</span></a>
-      </div>
-    </section>
+      </section>
 
-    <section id="skills" class="section">
-      <h2>Skills</h2>
-      <!-- Skills in groups. To add a skill, add an <li> to the right group. -->
-      <div class="skill-groups">
-        <div class="skill-group">
-          <h3>Frontend</h3>
-          <ul class="skills">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>Responsive design</li>
-            <li>Accessibility (WCAG)</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Backend &amp; data</h3>
-          <ul class="skills">
-            <li>PHP</li>
-            <li>MySQL</li>
-            <li>JSON</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Desktop apps</h3>
-          <ul class="skills">
-            <li>Visual FoxPro 9 SP2</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Tools &amp; publishing</h3>
-          <ul class="skills">
-            <li>Git &amp; GitHub</li>
-            <li>GitHub Pages</li>
-            <li>SEO</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <!-- Bento grid: "card-featured" cards are big (screenshots beside the text on wide screens).
+      <section id="projects" class="section">
+        <h2>Projects</h2>
+        <!-- Bento grid: "card-featured" cards are big (screenshots beside the text on wide screens).
            Give that class to your best projects. Tech tags: one <li> per tool used. -->
-      <div class="cards">
-        <article class="card card-featured">
-          <!-- Screenshots: the first one is big, the rest become small thumbnails.
+        <div class="cards">
+          <article class="card card-featured">
+            <!-- Screenshots: the first one is big, the rest become small thumbnails.
                To add one, copy an <a class="gallery-item"> block and change href, src, alt, width and height.
                Clicking opens it big (gallery.js). Without JavaScript, the link simply opens the image. -->
-          <div class="gallery" role="group" aria-label="Pickleball Club Management System screenshots">
-            <a class="gallery-item" href="images/pickleball-dashboard.webp"><img src="images/pickleball-dashboard-small.webp" alt="Dashboard showing court totals, active sessions, outstanding balance, today's collections, and the status of each court" width="1874" height="876" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-tv-display.webp"><img src="images/pickleball-tv-display-small.webp" alt="Smart TV display for players, showing a live clock and each court as occupied with a countdown timer or available" width="1868" height="854" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-courts.webp"><img src="images/pickleball-courts-small.webp" alt="Court Management page with court counts, a form to add a new court with its hourly rate, and the list of registered courts" width="1886" height="883" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-queue.webp"><img src="images/pickleball-queue-small.webp" alt="Waiting Queue page showing waiting and called groups, and an active court session with its own countdown timer" width="1857" height="860" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-queue-add.webp"><img src="images/pickleball-queue-add.webp" alt="Form to add a walk-in or registered group to the queue with number of players and playing hours, plus extension approval buttons" width="1604" height="885" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-sessions.webp"><img src="images/pickleball-sessions.webp" alt="Court Sessions page with session totals, search and date filters, and a table of session records with timer and status" width="1855" height="871" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-payments.webp"><img src="images/pickleball-payments.webp" alt="Payments page with total collections, outstanding balance, a breakdown by cash, GCash and bank transfer, and a form to record a payment" width="1876" height="876" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-payment-balances.webp"><img src="images/pickleball-payment-balances.webp" alt="Session payment balances table showing each session's total, amount paid, balance, and paid, partial or unpaid status" width="1609" height="875" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-payment-history.webp"><img src="images/pickleball-payment-history.webp" alt="Payment history with filters by method and date, listing receipts, payment type, method and amount with a View Receipt link" width="1590" height="736" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-reports.webp"><img src="images/pickleball-reports.webp" alt="Reports page with a date range, Export CSV and Print buttons, and totals for revenue, collections, expenses and net cash flow" width="1866" height="870" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-reports-daily.webp"><img src="images/pickleball-reports-daily.webp" alt="Daily sales and collections, monthly summary, and court performance tables in the reports" width="1573" height="896" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-reports-collections.webp"><img src="images/pickleball-reports-collections.webp" alt="Report tables for collections by payment method, expenses by category, and outstanding session balances" width="1541" height="821" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-reports-transactions.webp"><img src="images/pickleball-reports-transactions.webp" alt="Payment transactions report listing receipt number, date, group, court, payment method, reference and amount" width="1553" height="614" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-expenses.webp"><img src="images/pickleball-expenses.webp" alt="Expense Management page with monthly and daily expense totals and a form to record a new expense" width="1896" height="883" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-expense-list.webp"><img src="images/pickleball-expense-list.webp" alt="Expense transactions filtered by date and category, and the list of expense categories that can be added or deactivated" width="1583" height="890" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-settings.webp"><img src="images/pickleball-settings.webp" alt="Company Settings with the club name, address, contact details, currency and timezone" width="1480" height="836" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-settings-defaults.webp"><img src="images/pickleball-settings-defaults.webp" alt="Settings for default hourly rate and playing time, voice announcements in Cebuano, and player and queue permissions" width="1342" height="834" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pickleball-settings-courts.webp"><img src="images/pickleball-settings-courts.webp" alt="Court configuration settings to set the number of courts and each court's name and status" width="1408" height="744" loading="lazy" decoding="async"></a>
-          </div>
-          <h3>Pickleball Club Management System</h3>
-          <ul class="tags" aria-label="Built with">
-            <li>PHP</li>
-            <li>MySQL</li>
-          </ul>
-          <p>The Pickleball Club Management System is a user-friendly application designed to simplify daily club operations, including court reservations, player registration, payments, queue management, and activity monitoring. It helps club owners and staff manage courts efficiently, track transactions, and provide a smooth playing experience for members and guests.</p>
-        </article>
-        <article class="card">
-          <!-- Demo video (no sound). preload="none": nothing is downloaded until the visitor presses play,
+            <div class="gallery" role="group" aria-label="Pickleball Club Management System screenshots">
+              <a class="gallery-item" href="images/pickleball-dashboard.webp"
+                ><img
+                  src="images/pickleball-dashboard-small.webp"
+                  alt="Dashboard showing court totals, active sessions, outstanding balance, today's collections, and the status of each court"
+                  width="1874"
+                  height="876"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-tv-display.webp"
+                ><img
+                  src="images/pickleball-tv-display-small.webp"
+                  alt="Smart TV display for players, showing a live clock and each court as occupied with a countdown timer or available"
+                  width="1868"
+                  height="854"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-courts.webp"
+                ><img
+                  src="images/pickleball-courts-small.webp"
+                  alt="Court Management page with court counts, a form to add a new court with its hourly rate, and the list of registered courts"
+                  width="1886"
+                  height="883"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-queue.webp"
+                ><img
+                  src="images/pickleball-queue-small.webp"
+                  alt="Waiting Queue page showing waiting and called groups, and an active court session with its own countdown timer"
+                  width="1857"
+                  height="860"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-queue-add.webp"
+                ><img
+                  src="images/pickleball-queue-add.webp"
+                  alt="Form to add a walk-in or registered group to the queue with number of players and playing hours, plus extension approval buttons"
+                  width="1604"
+                  height="885"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-sessions.webp"
+                ><img
+                  src="images/pickleball-sessions.webp"
+                  alt="Court Sessions page with session totals, search and date filters, and a table of session records with timer and status"
+                  width="1855"
+                  height="871"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-payments.webp"
+                ><img
+                  src="images/pickleball-payments.webp"
+                  alt="Payments page with total collections, outstanding balance, a breakdown by cash, GCash and bank transfer, and a form to record a payment"
+                  width="1876"
+                  height="876"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-payment-balances.webp"
+                ><img
+                  src="images/pickleball-payment-balances.webp"
+                  alt="Session payment balances table showing each session's total, amount paid, balance, and paid, partial or unpaid status"
+                  width="1609"
+                  height="875"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-payment-history.webp"
+                ><img
+                  src="images/pickleball-payment-history.webp"
+                  alt="Payment history with filters by method and date, listing receipts, payment type, method and amount with a View Receipt link"
+                  width="1590"
+                  height="736"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-reports.webp"
+                ><img
+                  src="images/pickleball-reports.webp"
+                  alt="Reports page with a date range, Export CSV and Print buttons, and totals for revenue, collections, expenses and net cash flow"
+                  width="1866"
+                  height="870"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-reports-daily.webp"
+                ><img
+                  src="images/pickleball-reports-daily.webp"
+                  alt="Daily sales and collections, monthly summary, and court performance tables in the reports"
+                  width="1573"
+                  height="896"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-reports-collections.webp"
+                ><img
+                  src="images/pickleball-reports-collections.webp"
+                  alt="Report tables for collections by payment method, expenses by category, and outstanding session balances"
+                  width="1541"
+                  height="821"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-reports-transactions.webp"
+                ><img
+                  src="images/pickleball-reports-transactions.webp"
+                  alt="Payment transactions report listing receipt number, date, group, court, payment method, reference and amount"
+                  width="1553"
+                  height="614"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-expenses.webp"
+                ><img
+                  src="images/pickleball-expenses.webp"
+                  alt="Expense Management page with monthly and daily expense totals and a form to record a new expense"
+                  width="1896"
+                  height="883"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-expense-list.webp"
+                ><img
+                  src="images/pickleball-expense-list.webp"
+                  alt="Expense transactions filtered by date and category, and the list of expense categories that can be added or deactivated"
+                  width="1583"
+                  height="890"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-settings.webp"
+                ><img
+                  src="images/pickleball-settings.webp"
+                  alt="Company Settings with the club name, address, contact details, currency and timezone"
+                  width="1480"
+                  height="836"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-settings-defaults.webp"
+                ><img
+                  src="images/pickleball-settings-defaults.webp"
+                  alt="Settings for default hourly rate and playing time, voice announcements in Cebuano, and player and queue permissions"
+                  width="1342"
+                  height="834"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pickleball-settings-courts.webp"
+                ><img
+                  src="images/pickleball-settings-courts.webp"
+                  alt="Court configuration settings to set the number of courts and each court's name and status"
+                  width="1408"
+                  height="744"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </div>
+            <h3>Pickleball Club Management System</h3>
+            <ul class="tags" aria-label="Built with">
+              <li>PHP</li>
+              <li>MySQL</li>
+            </ul>
+            <p>
+              The Pickleball Club Management System is a user-friendly application designed to simplify daily club
+              operations, including court reservations, player registration, payments, queue management, and activity
+              monitoring. It helps club owners and staff manage courts efficiently, track transactions, and provide a
+              smooth playing experience for members and guests.
+            </p>
+          </article>
+          <article class="card">
+            <!-- Demo video (no sound). preload="none": nothing is downloaded until the visitor presses play,
                so phones on mobile data only load the small poster image. -->
-          <video class="card-video" controls muted playsinline preload="none"
-                 poster="images/water-refilling-poster.webp" width="1280" height="614"
-                 aria-describedby="water-video-desc">
-            <source src="images/water-refilling-demo.mp4" type="video/mp4">
-            <a href="images/water-refilling-demo.mp4">Download the Water Refilling System demo video</a>
-          </video>
-          <p class="visually-hidden" id="water-video-desc">
-            Silent 2-minute demo of the WaterFlow Water Refilling System: the dashboard, financial dashboard and
-            recurring expenses, POS sales, orders and deliveries, driver and customer management, credit management,
-            products, inventory, purchasing, container tracking, and reports.
-          </p>
-          <h3>Water Refilling System</h3>
-          <ul class="tags" aria-label="Built with">
-            <li>PHP</li>
-            <li>MySQL</li>
-          </ul>
-          <p>The Water Refilling Management System is a user-friendly application designed to streamline the daily operations of a water refilling business. It helps manage sales, inventory, customer accounts, deliveries, payments, and reports, allowing business owners to monitor transactions, track water supplies, and serve customers more efficiently.</p>
-        </article>
-        <article class="card">
-          <div class="gallery" role="group" aria-label="Pharmacy POS and Inventory Management System screenshots">
-            <a class="gallery-item" href="images/pharmacy-dashboard.webp"><img src="images/pharmacy-dashboard-small.webp" alt="Main dashboard of the Pharmacy POS with today's sales, low stock items, transactions, batches expiring soon, and quick access buttons" width="1846" height="952" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-sales.webp"><img src="images/pharmacy-sales-small.webp" alt="Sales POS screen with barcode search, medicine list, cart, discount, 12% VAT, payment and change, and F-key shortcuts for checkout" width="1839" height="943" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-inventory.webp"><img src="images/pharmacy-inventory-small.webp" alt="Inventory Management listing each medicine batch with batch number, expiry date, quantity on hand and unit cost" width="1832" height="943" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-batch-monitoring.webp"><img src="images/pharmacy-batch-monitoring-small.webp" alt="Batch Monitoring with counts of active, near-expiry and expired batches, total stock on hand, and an expiry overview" width="1760" height="941" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-low-stock.webp"><img src="images/pharmacy-low-stock.webp" alt="Low Stock Monitoring showing out-of-stock and low-stock counts and medicines at or below their reorder level, with CSV export" width="1771" height="916" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-medicines.webp"><img src="images/pharmacy-medicines.webp" alt="Medicine Masterfile form with barcode, generic and brand name, dosage, selling price, reorder level, tax type and product photo" width="1863" height="941" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-add-batch.webp"><img src="images/pharmacy-add-batch.webp" alt="Add New Medicine Batch form with batch number, expiry date, quantity received, unit cost and reference number" width="1798" height="937" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-stock-adjustment.webp"><img src="images/pharmacy-stock-adjustment.webp" alt="Stock Adjustment window to add or remove stock from a specific batch with a reason" width="1811" height="939" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-purchasing.webp"><img src="images/pharmacy-purchasing.webp" alt="Purchasing screen to create purchase orders from a supplier, add medicine items with batch and expiry, and receive the purchase" width="1816" height="940" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-suppliers.webp"><img src="images/pharmacy-suppliers.webp" alt="Supplier Management form with contact person, phone, email, address and TIN, and the supplier list" width="1831" height="942" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-returns.webp"><img src="images/pharmacy-returns.webp" alt="Sales Return Approval listing pending return requests, with return items, reason, and approve or reject actions" width="1720" height="899" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-backup.webp"><img src="images/pharmacy-backup.webp" alt="Backup and Restore Manager with backup status, backup now, restore, scheduled and USB backups, and Excel export and import" width="1707" height="906" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/pharmacy-login.webp"><img src="images/pharmacy-login.webp" alt="Pharmacy POS login window with a welcome message after signing in" width="960" height="507" loading="lazy" decoding="async"></a>
-          </div>
-          <h3>Pharmacy POS and Inventory Management System</h3>
-          <ul class="tags" aria-label="Built with">
-            <li>Visual FoxPro 9</li>
-            <li>Desktop app</li>
-          </ul>
-          <p>The Pharmacy POS and Inventory Management System is a user-friendly desktop application developed using Visual FoxPro 9, designed to simplify daily pharmacy operations, including medicine sales, inventory management, stock monitoring, batch tracking, and expiration date monitoring. It helps pharmacy owners and staff manage products efficiently, process transactions, monitor stock levels, and ensure proper medicine inventory control through a reliable and organized point-of-sale system.</p>
-        </article>
-        <article class="card card-featured">
-          <div class="gallery" role="group" aria-label="CE Empanada website screenshots">
-            <a class="gallery-item" href="images/empanada-hero.webp"><img src="images/empanada-hero-small.webp" alt="CE Empanada home page: the logo, the tagline Crispy, golden brown and made with love, call and Messenger buttons, and a photo of golden-brown empanada" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/empanada-menu.webp"><img src="images/empanada-menu-small.webp" alt="Menu with prices in pesos: five empanada flavors, puto maya and cassava chips, and a note about customizing your empanada box" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/empanada-gallery.webp"><img src="images/empanada-gallery-small.webp" alt="Photo slideshow in a white frame with Pause, Previous and Next buttons, showing a pack of empanada" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/empanada-order.webp"><img src="images/empanada-order-small.webp" alt="Order section with a free delivery note, two call buttons and a Message us on Facebook button" width="1280" height="800" loading="lazy" decoding="async"></a>
-          </div>
-          <h3>CE Empanada: Live Business Website</h3>
-          <ul class="tags" aria-label="Built with">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>JSON</li>
-            <li>GitHub Pages</li>
-          </ul>
-          <p>A live website for a real food business in Baclayon, Bohol that takes pre-orders. Customers can see the flavors and prices, then call or message on Facebook in one tap. It has a photo slideshow with a Pause button, a short product video, and its own preview card for sharing on Facebook. Built on my small business template and designed for phones first.</p>
-          <div class="card-links">
-            <a href="https://ce-empanada.pages.dev/" class="button button-primary" target="_blank" rel="noopener">Visit website<span class="visually-hidden"> of CE Empanada (opens in a new tab)</span></a>
-            <a href="https://github.com/ymanej-ux/ce-empanada" class="button" target="_blank" rel="noopener">Code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-          </div>
-        </article>
-        <article class="card card-featured">
-          <div class="gallery" role="group" aria-label="Small Business Website Template screenshots">
-            <a class="gallery-item" href="images/template-carinderia.webp"><img src="images/template-carinderia-small.webp" alt="The template as ChaCha Carinderia: terracotta header, home-cooked food tagline, call and Messenger buttons, and a menu with prices" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/template-barbershop.webp"><img src="images/template-barbershop-small.webp" alt="The same template as a sample barbershop with blue colors, a different font, and a Services and Prices list, made only by changing the settings file" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/template-salon-cebu.webp"><img src="images/template-salon-cebu-small.webp" alt="Demo hair salon in Cebu City: plum and rose gold colors, an elegant serif heading, and a salon photo behind the title" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/template-resort-elnido.webp"><img src="images/template-resort-elnido-small.webp" alt="Demo beach resort in El Nido: teal and coral colors, rounded buttons, and an aerial photo of limestone cliffs and turquoise water" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/template-tutoring-davao.webp"><img src="images/template-tutoring-davao.webp" alt="Demo tutoring center in Davao City: blue and sunny yellow colors, a friendly rounded font, and a photo of a teacher helping a student" width="1280" height="800" loading="lazy" decoding="async"></a>
-          </div>
-          <h3>Small Business Website Template</h3>
-          <ul class="tags" aria-label="Built with">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>JSON</li>
-            <li>GitHub Pages</li>
-          </ul>
-          <p>A reusable one-page website for small businesses like carinderias, barbershops and salons. All business details (name, colors, fonts, phone, address, hours, social links, and the menu or price list) live in two JSON settings files, so I can make a demo site for a new client in about 15 minutes, without touching the code. Mobile-first and accessible.</p>
-          <p>More demos made with the same template, each with its own colors, fonts and free Unsplash photos:
-            <a href="https://ymanej-ux.github.io/demo-salon-cebu/" target="_blank" rel="noopener">hair salon in Cebu City<span class="visually-hidden"> (opens in a new tab)</span></a>,
-            <a href="https://ymanej-ux.github.io/demo-resort-elnido/" target="_blank" rel="noopener">beach resort in El Nido<span class="visually-hidden"> (opens in a new tab)</span></a>, and
-            <a href="https://ymanej-ux.github.io/demo-tutoring-davao/" target="_blank" rel="noopener">tutoring center in Davao City<span class="visually-hidden"> (opens in a new tab)</span></a>.
-          </p>
-          <div class="card-links">
-            <a href="https://ymanej-ux.github.io/carinderia/" class="button button-primary" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of the template (opens in a new tab)</span></a>
-            <a href="https://github.com/ymanej-ux/carinderia" class="button" target="_blank" rel="noopener">Code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="gallery" role="group" aria-label="Sinag English landing page screenshots">
-            <a class="gallery-item" href="images/landing-english-hero.webp"><img src="images/landing-english-hero-small.webp" alt="Landing page hero: the headline Speak English with confidence, not fear, a line in Korean and Japanese, an amber Book a free trial class button, and a drawing of a video lesson" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/landing-english-benefits.webp"><img src="images/landing-english-benefits-small.webp" alt="Three benefit cards: clear English you can understand, lessons that fit your busy day, and a patient teacher, never a judge" width="1280" height="800" loading="lazy" decoding="async"></a>
-            <a class="gallery-item" href="images/landing-english-pricing.webp"><img src="images/landing-english-pricing-small.webp" alt="Pricing table with three monthly plans in pesos and US dollars, the middle Standard plan marked Most popular" width="1280" height="800" loading="lazy" decoding="async"></a>
-          </div>
-          <h3>Landing Page: Online English Tutoring</h3>
-          <ul class="tags" aria-label="Built with">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>Copywriting</li>
-          </ul>
-          <p>A sales page for a demo online English school with Filipino teachers for students in Korea and Japan. It has one clear goal, booking a free trial class, and is built around it: a benefit-first headline, three benefits, three simple steps, spaces for real reviews, pricing in pesos and US dollars, a FAQ that answers common worries, and a booking form with friendly error messages.</p>
-          <div class="card-links">
-            <a href="https://ymanej-ux.github.io/demo-english-tutoring/" class="button button-primary" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of the landing page (opens in a new tab)</span></a>
-            <a href="https://github.com/ymanej-ux/demo-english-tutoring" class="button" target="_blank" rel="noopener">Code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <h3>This Portfolio</h3>
-          <ul class="tags" aria-label="Built with">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>GitHub Pages</li>
-          </ul>
-          <p>My personal website, built with HTML, CSS and JavaScript and published on GitHub Pages. It has a working contact form, follows WCAG accessibility guidelines, and is set up for Google search and Facebook sharing.</p>
-        </article>
-      </div>
-    </section>
+            <video
+              class="card-video"
+              controls
+              muted
+              playsinline
+              preload="none"
+              poster="images/water-refilling-poster.webp"
+              width="1280"
+              height="614"
+              aria-describedby="water-video-desc"
+            >
+              <source src="images/water-refilling-demo.mp4" type="video/mp4" />
+              <a href="images/water-refilling-demo.mp4">Download the Water Refilling System demo video</a>
+            </video>
+            <p class="visually-hidden" id="water-video-desc">
+              Silent 2-minute demo of the WaterFlow Water Refilling System: the dashboard, financial dashboard and
+              recurring expenses, POS sales, orders and deliveries, driver and customer management, credit management,
+              products, inventory, purchasing, container tracking, and reports.
+            </p>
+            <h3>Water Refilling System</h3>
+            <ul class="tags" aria-label="Built with">
+              <li>PHP</li>
+              <li>MySQL</li>
+            </ul>
+            <p>
+              The Water Refilling Management System is a user-friendly application designed to streamline the daily
+              operations of a water refilling business. It helps manage sales, inventory, customer accounts, deliveries,
+              payments, and reports, allowing business owners to monitor transactions, track water supplies, and serve
+              customers more efficiently.
+            </p>
+          </article>
+          <article class="card">
+            <div class="gallery" role="group" aria-label="Pharmacy POS and Inventory Management System screenshots">
+              <a class="gallery-item" href="images/pharmacy-dashboard.webp"
+                ><img
+                  src="images/pharmacy-dashboard-small.webp"
+                  alt="Main dashboard of the Pharmacy POS with today's sales, low stock items, transactions, batches expiring soon, and quick access buttons"
+                  width="1846"
+                  height="952"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-sales.webp"
+                ><img
+                  src="images/pharmacy-sales-small.webp"
+                  alt="Sales POS screen with barcode search, medicine list, cart, discount, 12% VAT, payment and change, and F-key shortcuts for checkout"
+                  width="1839"
+                  height="943"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-inventory.webp"
+                ><img
+                  src="images/pharmacy-inventory-small.webp"
+                  alt="Inventory Management listing each medicine batch with batch number, expiry date, quantity on hand and unit cost"
+                  width="1832"
+                  height="943"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-batch-monitoring.webp"
+                ><img
+                  src="images/pharmacy-batch-monitoring-small.webp"
+                  alt="Batch Monitoring with counts of active, near-expiry and expired batches, total stock on hand, and an expiry overview"
+                  width="1760"
+                  height="941"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-low-stock.webp"
+                ><img
+                  src="images/pharmacy-low-stock.webp"
+                  alt="Low Stock Monitoring showing out-of-stock and low-stock counts and medicines at or below their reorder level, with CSV export"
+                  width="1771"
+                  height="916"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-medicines.webp"
+                ><img
+                  src="images/pharmacy-medicines.webp"
+                  alt="Medicine Masterfile form with barcode, generic and brand name, dosage, selling price, reorder level, tax type and product photo"
+                  width="1863"
+                  height="941"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-add-batch.webp"
+                ><img
+                  src="images/pharmacy-add-batch.webp"
+                  alt="Add New Medicine Batch form with batch number, expiry date, quantity received, unit cost and reference number"
+                  width="1798"
+                  height="937"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-stock-adjustment.webp"
+                ><img
+                  src="images/pharmacy-stock-adjustment.webp"
+                  alt="Stock Adjustment window to add or remove stock from a specific batch with a reason"
+                  width="1811"
+                  height="939"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-purchasing.webp"
+                ><img
+                  src="images/pharmacy-purchasing.webp"
+                  alt="Purchasing screen to create purchase orders from a supplier, add medicine items with batch and expiry, and receive the purchase"
+                  width="1816"
+                  height="940"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-suppliers.webp"
+                ><img
+                  src="images/pharmacy-suppliers.webp"
+                  alt="Supplier Management form with contact person, phone, email, address and TIN, and the supplier list"
+                  width="1831"
+                  height="942"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-returns.webp"
+                ><img
+                  src="images/pharmacy-returns.webp"
+                  alt="Sales Return Approval listing pending return requests, with return items, reason, and approve or reject actions"
+                  width="1720"
+                  height="899"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-backup.webp"
+                ><img
+                  src="images/pharmacy-backup.webp"
+                  alt="Backup and Restore Manager with backup status, backup now, restore, scheduled and USB backups, and Excel export and import"
+                  width="1707"
+                  height="906"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/pharmacy-login.webp"
+                ><img
+                  src="images/pharmacy-login.webp"
+                  alt="Pharmacy POS login window with a welcome message after signing in"
+                  width="960"
+                  height="507"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </div>
+            <h3>Pharmacy POS and Inventory Management System</h3>
+            <ul class="tags" aria-label="Built with">
+              <li>Visual FoxPro 9</li>
+              <li>Desktop app</li>
+            </ul>
+            <p>
+              The Pharmacy POS and Inventory Management System is a user-friendly desktop application developed using
+              Visual FoxPro 9, designed to simplify daily pharmacy operations, including medicine sales, inventory
+              management, stock monitoring, batch tracking, and expiration date monitoring. It helps pharmacy owners and
+              staff manage products efficiently, process transactions, monitor stock levels, and ensure proper medicine
+              inventory control through a reliable and organized point-of-sale system.
+            </p>
+          </article>
+          <article class="card card-featured">
+            <div class="gallery" role="group" aria-label="CE Empanada website screenshots">
+              <a class="gallery-item" href="images/empanada-hero.webp"
+                ><img
+                  src="images/empanada-hero-small.webp"
+                  alt="CE Empanada home page: the logo, the tagline Crispy, golden brown and made with love, call and Messenger buttons, and a photo of golden-brown empanada"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/empanada-menu.webp"
+                ><img
+                  src="images/empanada-menu-small.webp"
+                  alt="Menu with prices in pesos: five empanada flavors, puto maya and cassava chips, and a note about customizing your empanada box"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/empanada-gallery.webp"
+                ><img
+                  src="images/empanada-gallery-small.webp"
+                  alt="Photo slideshow in a white frame with Pause, Previous and Next buttons, showing a pack of empanada"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/empanada-order.webp"
+                ><img
+                  src="images/empanada-order-small.webp"
+                  alt="Order section with a free delivery note, two call buttons and a Message us on Facebook button"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </div>
+            <h3>CE Empanada: Live Business Website</h3>
+            <ul class="tags" aria-label="Built with">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>JSON</li>
+              <li>GitHub Pages</li>
+            </ul>
+            <p>
+              A live website for a real food business in Baclayon, Bohol that takes pre-orders. Customers can see the
+              flavors and prices, then call or message on Facebook in one tap. It has a photo slideshow with a Pause
+              button, a short product video, and its own preview card for sharing on Facebook. Built on my small
+              business template and designed for phones first.
+            </p>
+            <div class="card-links">
+              <a href="https://ce-empanada.pages.dev/" class="button button-primary" target="_blank" rel="noopener"
+                >Visit website<span class="visually-hidden"> of CE Empanada (opens in a new tab)</span></a
+              >
+              <a href="https://github.com/ymanej-ux/ce-empanada" class="button" target="_blank" rel="noopener"
+                >Code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a
+              >
+            </div>
+          </article>
+          <article class="card card-featured">
+            <div class="gallery" role="group" aria-label="Small Business Website Template screenshots">
+              <a class="gallery-item" href="images/template-carinderia.webp"
+                ><img
+                  src="images/template-carinderia-small.webp"
+                  alt="The template as ChaCha Carinderia: terracotta header, home-cooked food tagline, call and Messenger buttons, and a menu with prices"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/template-barbershop.webp"
+                ><img
+                  src="images/template-barbershop-small.webp"
+                  alt="The same template as a sample barbershop with blue colors, a different font, and a Services and Prices list, made only by changing the settings file"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/template-salon-cebu.webp"
+                ><img
+                  src="images/template-salon-cebu-small.webp"
+                  alt="Demo hair salon in Cebu City: plum and rose gold colors, an elegant serif heading, and a salon photo behind the title"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/template-resort-elnido.webp"
+                ><img
+                  src="images/template-resort-elnido-small.webp"
+                  alt="Demo beach resort in El Nido: teal and coral colors, rounded buttons, and an aerial photo of limestone cliffs and turquoise water"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/template-tutoring-davao.webp"
+                ><img
+                  src="images/template-tutoring-davao.webp"
+                  alt="Demo tutoring center in Davao City: blue and sunny yellow colors, a friendly rounded font, and a photo of a teacher helping a student"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </div>
+            <h3>Small Business Website Template</h3>
+            <ul class="tags" aria-label="Built with">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>JSON</li>
+              <li>GitHub Pages</li>
+            </ul>
+            <p>
+              A reusable one-page website for small businesses like carinderias, barbershops and salons. All business
+              details (name, colors, fonts, phone, address, hours, social links, and the menu or price list) live in two
+              JSON settings files, so I can make a demo site for a new client in about 15 minutes, without touching the
+              code. Mobile-first and accessible.
+            </p>
+            <p>
+              More demos made with the same template, each with its own colors, fonts and free Unsplash photos:
+              <a href="https://ymanej-ux.github.io/demo-salon-cebu/" target="_blank" rel="noopener"
+                >hair salon in Cebu City<span class="visually-hidden"> (opens in a new tab)</span></a
+              >,
+              <a href="https://ymanej-ux.github.io/demo-resort-elnido/" target="_blank" rel="noopener"
+                >beach resort in El Nido<span class="visually-hidden"> (opens in a new tab)</span></a
+              >, and
+              <a href="https://ymanej-ux.github.io/demo-tutoring-davao/" target="_blank" rel="noopener"
+                >tutoring center in Davao City<span class="visually-hidden"> (opens in a new tab)</span></a
+              >.
+            </p>
+            <div class="card-links">
+              <a
+                href="https://ymanej-ux.github.io/carinderia/"
+                class="button button-primary"
+                target="_blank"
+                rel="noopener"
+                >Live demo<span class="visually-hidden"> of the template (opens in a new tab)</span></a
+              >
+              <a href="https://github.com/ymanej-ux/carinderia" class="button" target="_blank" rel="noopener"
+                >Code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a
+              >
+            </div>
+          </article>
+          <article class="card">
+            <div class="gallery" role="group" aria-label="Sinag English landing page screenshots">
+              <a class="gallery-item" href="images/landing-english-hero.webp"
+                ><img
+                  src="images/landing-english-hero-small.webp"
+                  alt="Landing page hero: the headline Speak English with confidence, not fear, a line in Korean and Japanese, an amber Book a free trial class button, and a drawing of a video lesson"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/landing-english-benefits.webp"
+                ><img
+                  src="images/landing-english-benefits-small.webp"
+                  alt="Three benefit cards: clear English you can understand, lessons that fit your busy day, and a patient teacher, never a judge"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <a class="gallery-item" href="images/landing-english-pricing.webp"
+                ><img
+                  src="images/landing-english-pricing-small.webp"
+                  alt="Pricing table with three monthly plans in pesos and US dollars, the middle Standard plan marked Most popular"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+            </div>
+            <h3>Landing Page: Online English Tutoring</h3>
+            <ul class="tags" aria-label="Built with">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Copywriting</li>
+            </ul>
+            <p>
+              A sales page for a demo online English school with Filipino teachers for students in Korea and Japan. It
+              has one clear goal, booking a free trial class, and is built around it: a benefit-first headline, three
+              benefits, three simple steps, spaces for real reviews, pricing in pesos and US dollars, a FAQ that answers
+              common worries, and a booking form with friendly error messages.
+            </p>
+            <div class="card-links">
+              <a
+                href="https://ymanej-ux.github.io/demo-english-tutoring/"
+                class="button button-primary"
+                target="_blank"
+                rel="noopener"
+                >Live demo<span class="visually-hidden"> of the landing page (opens in a new tab)</span></a
+              >
+              <a href="https://github.com/ymanej-ux/demo-english-tutoring" class="button" target="_blank" rel="noopener"
+                >Code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a
+              >
+            </div>
+          </article>
+          <article class="card">
+            <h3>This Portfolio</h3>
+            <ul class="tags" aria-label="Built with">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>GitHub Pages</li>
+            </ul>
+            <p>
+              My personal website, built with HTML, CSS and JavaScript and published on GitHub Pages. It has a working
+              contact form, follows WCAG accessibility guidelines, and is set up for Google search and Facebook sharing.
+            </p>
+          </article>
+        </div>
+      </section>
 
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <div class="contact-card">
-        <h3>Let's work together</h3>
-        <p>
-          I'm open to web and app developer roles, and to building websites
-          and systems for small businesses. I work remotely, so you can be in
-          any country. Send me a message and I'll get back to you.
-        </p>
+      <section id="contact" class="section">
+        <h2>Contact</h2>
+        <div class="contact-card">
+          <h3>Let's work together</h3>
+          <p>
+            I'm open to web and app developer roles, and to building websites and systems for small businesses. I work
+            remotely, so you can be in any country. Send me a message and I'll get back to you.
+          </p>
 
-        <!--
+          <!--
           Contact form, sent through Web3Forms (https://web3forms.com).
           A plain HTML page cannot send email by itself, so the form posts to their service,
           and they forward the message to my inbox.
         -->
-        <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-          <!-- Web3Forms access key: it is safe to show here, it can only send mail TO me -->
-          <input type="hidden" name="access_key" value="3c57fb24-5149-472d-a9c4-a2f11eb9adf2">
-          <input type="hidden" name="subject" value="New message from my portfolio">
-          <input type="hidden" name="from_name" value="Portfolio contact form">
-          <!-- Honeypot: hidden from people. Spam bots fill in every field, so if this is ticked, Web3Forms drops the message. -->
-          <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Web3Forms access key: it is safe to show here, it can only send mail TO me -->
+            <input type="hidden" name="access_key" value="3c57fb24-5149-472d-a9c4-a2f11eb9adf2" />
+            <input type="hidden" name="subject" value="New message from my portfolio" />
+            <input type="hidden" name="from_name" value="Portfolio contact form" />
+            <!-- Honeypot: hidden from people. Spam bots fill in every field, so if this is ticked, Web3Forms drops the message. -->
+            <input
+              type="checkbox"
+              name="botcheck"
+              class="honeypot"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
 
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required maxlength="100" aria-describedby="name-error">
-            <p class="field-error" id="name-error"></p>
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+                maxlength="100"
+                aria-describedby="name-error"
+              />
+              <p class="field-error" id="name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+                maxlength="254"
+                aria-describedby="email-error"
+              />
+              <p class="field-error" id="email-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone <span class="optional">(optional)</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength="20"
+                aria-describedby="phone-error"
+              />
+              <p class="field-error" id="phone-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                minlength="10"
+                maxlength="2000"
+                aria-describedby="message-error"
+              ></textarea>
+              <p class="field-error" id="message-error"></p>
+            </div>
+
+            <button type="submit" class="button button-primary">Send message</button>
+            <!-- role="status": screen readers read out "Sending..." / "Thank you" when it changes -->
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="contact-or">Or find me here:</p>
+          <div class="contact-links">
+            <!-- target="_blank" opens the link in a new tab, so visitors don't leave your portfolio -->
+            <a
+              href="https://www.linkedin.com/in/emmanuel-estorba-9a7b8242/"
+              class="button button-primary"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a
+            >
+            <a href="https://github.com/ymanej-ux" class="button" target="_blank" rel="noopener"
+              >GitHub<span class="visually-hidden"> (opens in a new tab)</span></a
+            >
           </div>
-
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" aria-describedby="email-error">
-            <p class="field-error" id="email-error"></p>
-          </div>
-
-          <div class="field">
-            <label for="phone">Phone <span class="optional">(optional)</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-error">
-            <p class="field-error" id="phone-error"></p>
-          </div>
-
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required minlength="10" maxlength="2000" aria-describedby="message-error"></textarea>
-            <p class="field-error" id="message-error"></p>
-          </div>
-
-          <button type="submit" class="button button-primary">Send message</button>
-          <!-- role="status": screen readers read out "Sending..." / "Thank you" when it changes -->
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-
-        <p class="contact-or">Or find me here:</p>
-        <div class="contact-links">
-          <!-- target="_blank" opens the link in a new tab, so visitors don't leave your portfolio -->
-          <a href="https://www.linkedin.com/in/emmanuel-estorba-9a7b8242/" class="button button-primary" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-          <a href="https://github.com/ymanej-ux" class="button" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-  </main>
+    <footer class="footer">
+      <p>&copy; 2026 Emmanuel</p>
+    </footer>
 
-  <footer class="footer">
-    <p>&copy; 2026 Emmanuel</p>
-  </footer>
+    <!-- Lightbox: shows a screenshot big. <dialog> gives us Esc-to-close and keyboard focus for free. -->
+    <dialog class="lightbox" aria-label="Screenshot viewer">
+      <figure class="lightbox-figure">
+        <img class="lightbox-img" src="" alt="" />
+        <figcaption class="lightbox-caption"></figcaption>
+      </figure>
+      <p class="lightbox-count" aria-live="polite"></p>
+      <button type="button" class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
+      <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">&lsaquo;</button>
+      <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">&rsaquo;</button>
+    </dialog>
 
-  <!-- Lightbox: shows a screenshot big. <dialog> gives us Esc-to-close and keyboard focus for free. -->
-  <dialog class="lightbox" aria-label="Screenshot viewer">
-    <figure class="lightbox-figure">
-      <img class="lightbox-img" src="" alt="">
-      <figcaption class="lightbox-caption"></figcaption>
-    </figure>
-    <p class="lightbox-count" aria-live="polite"></p>
-    <button type="button" class="lightbox-btn lightbox-close" aria-label="Close">&times;</button>
-    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">&lsaquo;</button>
-    <button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">&rsaquo;</button>
-  </dialog>
-
-  <script src="nav.js?v=3" defer></script>
-  <script src="contact.js" defer></script>
-  <script src="gallery.js?v=3" defer></script>
-</body>
+    <script src="nav.js?v=3" defer></script>
+    <script src="contact.js" defer></script>
+    <script src="gallery.js?v=3" defer></script>
+  </body>
 </html>
