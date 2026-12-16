@@ -38,3 +38,4 @@ The Projects section links to demo sites, each its own repo under `ymanej-ux` on
 - Never delete a file without asking me.
 - Always tell me how to test a change.
 - After each finished task, commit with a clear message.
+- My course notes are in `PROGRESS.local.md`. The file is private: Git ignores it, so never commit it.
