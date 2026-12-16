@@ -23,7 +23,7 @@ Last updated: 2026-12-16. Course: Level 3 (Claude Code power tools), prompts 26â
 - Claude Code installed in the terminal (`claude`), signed in, manual permission mode
 - `C:\Users\Yman\explore\todo`: someone else's todo app, read and given a "Clear completed" button (study only, not committed)
 
-**Lessons done:** 23â€“35
+**Lessons done:** 23â€“37
 - 23â€“29: demo sites, animations, landing page, CLAUDE.md, stopping Claude, reading other people's code, @ mentions
 - 30: PROGRESS.md and the context window (`/context`, `/compact`, `/clear`, new session, `/resume`)
 - 31: Learning output style (Claude leaves a `TODO(human)` for me, then checks my code). Built the light/dark switch.
@@ -32,6 +32,14 @@ Last updated: 2026-12-16. Course: Level 3 (Claude Code power tools), prompts 26â
 - 34: Subagents. Three reviewers (accessibility, SEO, phone speed) worked at the same time and reported 11 problems. Fixed the top five: "Remote Web Developer" in the visible text, small thumbnail copies (`*-small.webp`, 1,065 KB â†’ 231 KB), no more page jump while loading (`has-js` is now set on `<html>` by `theme.js`), screenshots stay readable when zoomed in, and the phone menu scrolls on low screens.
 - 35: Safe permissions. Wrote `carinderia/.claude/settings.json`: read-only git commands run without asking; deleting, installing and uploading always ask.
 - 36: Hooks. After Claude edits an HTML, CSS, JS or JSON file in this project, Prettier formats that file automatically. Files: `.claude/settings.json` (turns the hook on), `.claude/hooks/format.mjs` (the script), `.prettierrc.json` (120 characters per line). Prettier 3.10.3 is installed globally (`npm install -g prettier@3.10.3`), so this repo has no `package.json`.
+- 37: MCP. Added Mozilla's MDN server (`mdn`) to this project with local scope: web docs and browser support data. No download, account or key. The setup is saved in `C:\Users\Yman\.claude.json`, not in this repo. Tested: Claude looked up `animation-timeline: view()` (Safari 26+, Firefox 159+, Chrome 115+).
+
+**What I learned about MCP (lesson 37)**
+- Claude is the phone, MCP servers are the apps: each one gives Claude new tools. My claude.ai connectors (Gmail, Drive, Calendar...) are MCP servers too.
+- Scopes: local = only me, only this project (default); project = `.mcp.json` in the repo, shared with everyone (never put keys in it); user = only me, all my projects.
+- Check: `claude mcp list`, or `/mcp` inside `claude` in the terminal. Remove: `claude mcp remove mdn -s local`. A new server shows up in a new session.
+- Risks: a server can see what Claude sends it, and a local server runs on my computer. Text that a server returns can hide instructions for Claude (prompt injection): read before I approve. Install only from sources I trust, and remove what I don't use.
+- The MDN server is an experiment: Mozilla stores data about the questions and may stop it any time. Never put passwords or client data in a question.
 
 **What I learned about hooks (lesson 36)**
 - A hook is a command that Claude Code runs by itself when something happens. `PostToolUse` = after Claude uses a tool; the matcher `Edit|Write` = only file edits. It does not run when I edit a file myself in VS Code.
@@ -76,7 +84,7 @@ Last updated: 2026-12-16. Course: Level 3 (Claude Code power tools), prompts 26â
 ## Next three steps
 
 1. ~~Start a new session and prompt 33~~ Done 2026-12-15. In that session Claude checked the **live** site at phone width (375px) in its browser: one card per row, page not wider than the screen, hamburger menu opens, light/dark switch works and is remembered after reload, no Console errors. (A real phone is still the final test, see step 2.)
-1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Prompts 35 and 36 done too. Next: prompt 37 of the course.
+1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Prompts 35, 36 and 37 done too. Next: prompt 38 of the course.
 2. Open the live portfolio on my real phone: light/dark switch (Menu â†’ "Switch to light mode", close and reopen the browser: it should stay light), hamburger menu, "you are here" bar, one card per row.
 3. In the terminal: try `/context`, `/model`, `/usage` and `/resume`, and practise Esc on a small change.
 
