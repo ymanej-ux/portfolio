@@ -93,7 +93,7 @@
     <!-- Connect the CSS file to this page.
        ?v=2 is a "cache buster": when you change style.css, raise the number (v=3, v=4...)
        so visitors' browsers download the new file instead of using an old saved copy. -->
-    <link rel="stylesheet" href="style.css?v=17" />
+    <link rel="stylesheet" href="style.css?v=18" />
     <!-- theme.js runs right away (no "defer"), BEFORE the page is drawn,
        so a light-mode visitor never sees a flash of the dark page first. -->
     <script src="theme.js?v=2"></script>
@@ -124,6 +124,7 @@
             <li><a href="#services">Services</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
             <li><a href="#contact">Contact</a></li>
             <!-- Light / dark switch. theme.js shows it (removes "hidden") and changes the words.
                Without JavaScript it stays hidden, because it could not work anyway. -->
@@ -847,6 +848,36 @@
               contact form, follows WCAG accessibility guidelines, and is set up for Google search and Facebook sharing.
             </p>
           </article>
+        </div>
+      </section>
+
+      <!-- Testimonials: REAL quotes only, from real people who agreed to be published.
+           SAMPLE TEXT BELOW: DO NOT MERGE until every quote is real.
+           For each real quote: put their exact words in <blockquote>, their name and role in <figcaption>,
+           and delete the <p class="sample-label"> line. -->
+      <section id="testimonials" class="section">
+        <h2>What clients say</h2>
+        <div class="testimonials">
+          <figure class="testimonial">
+            <p class="sample-label">Sample, not a real review</p>
+            <blockquote>
+              <p>A client's own words will go here: what they needed, what I built, and what changed for them.</p>
+            </blockquote>
+            <figcaption>
+              <span class="testimonial-name">Client name</span>
+              <span class="testimonial-role">Role, business name</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial">
+            <p class="sample-label">Sample, not a real review</p>
+            <blockquote>
+              <p>A second client's words will go here. One or two short sentences are enough.</p>
+            </blockquote>
+            <figcaption>
+              <span class="testimonial-name">Client name</span>
+              <span class="testimonial-role">Role, business name</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

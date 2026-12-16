@@ -159,6 +159,7 @@ html {
     .section > p,
     .skill-group,
     .card,
+    .testimonial,
     .contact-card {
       animation: rise-in linear both;
       animation-timeline: view();
@@ -307,6 +308,13 @@ section[id] {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+/* Tablets: no extra gap, so six links fit beside the logo (each link still has its own 8px side padding) */
+@media (max-width: 900px) {
+  .menu-links {
+    gap: 0;
+  }
 }
 
 .navbar nav a {
@@ -948,6 +956,76 @@ html:has(.lightbox[open]) {
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: var(--space-3);
+}
+
+/* ===== Testimonials =====
+   One column on phones, two from 700px up. */
+.testimonials {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 700px) {
+  .testimonials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+/* The big quote mark is decoration only: the empty text after "/" tells screen readers to skip it */
+.testimonial blockquote::before {
+  content: "\201C";
+  content: "\201C" / "";
+  display: block;
+  height: var(--space-4);
+  font-size: var(--space-6);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.testimonial blockquote p {
+  color: var(--text);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+/* margin-top: auto pushes the name to the bottom, so names line up when one quote is longer */
+.testimonial figcaption {
+  margin-top: auto;
+}
+
+.testimonial-name,
+.testimonial-role {
+  display: block;
+}
+
+.testimonial-name {
+  font-weight: 700;
+}
+
+.testimonial-role {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Warning on sample quotes. Delete this rule when all quotes are real. */
+.testimonial .sample-label {
+  align-self: flex-start;
+  margin-bottom: var(--space-2);
+  padding: 0 var(--space-1);
+  color: var(--error);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border: 2px dashed var(--error-border);
+  border-radius: 6px;
 }
 
 /* ===== Contact ===== */
