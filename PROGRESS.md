@@ -23,7 +23,7 @@ Last updated: 2026-12-16. Course: Level 3 (Claude Code power tools), prompts 26â
 - Claude Code installed in the terminal (`claude`), signed in, manual permission mode
 - `C:\Users\Yman\explore\todo`: someone else's todo app, read and given a "Clear completed" button (study only, not committed)
 
-**Lessons done:** 23â€“37
+**Lessons done:** 23â€“38
 - 23â€“29: demo sites, animations, landing page, CLAUDE.md, stopping Claude, reading other people's code, @ mentions
 - 30: PROGRESS.md and the context window (`/context`, `/compact`, `/clear`, new session, `/resume`)
 - 31: Learning output style (Claude leaves a `TODO(human)` for me, then checks my code). Built the light/dark switch.
@@ -33,6 +33,15 @@ Last updated: 2026-12-16. Course: Level 3 (Claude Code power tools), prompts 26â
 - 35: Safe permissions. Wrote `carinderia/.claude/settings.json`: read-only git commands run without asking; deleting, installing and uploading always ask.
 - 36: Hooks. After Claude edits an HTML, CSS, JS or JSON file in this project, Prettier formats that file automatically. Files: `.claude/settings.json` (turns the hook on), `.claude/hooks/format.mjs` (the script), `.prettierrc.json` (120 characters per line). Prettier 3.10.3 is installed globally (`npm install -g prettier@3.10.3`), so this repo has no `package.json`.
 - 37: MCP. Added Mozilla's MDN server (`mdn`) to this project with local scope: web docs and browser support data. No download, account or key. The setup is saved in `C:\Users\Yman\.claude.json`, not in this repo. Tested: Claude looked up `animation-timeline: view()` (Safari 26+, Firefox 159+, Chrome 115+).
+- 38: Branches and pull requests. Installed GitHub's command-line tool (`gh` 2.106.1). Built a testimonials section ("Reviews" in the menu) on the branch `add-testimonials`, with clearly labelled sample text. Do not merge it until the quotes are real.
+
+**What I learned about branches and pull requests (lesson 38)**
+- Branch = my own copy of the project where I can try things. `main` = the finished version, and for this site `main` is the live website.
+- Commit = save a snapshot on my computer. Push = upload my commits to GitHub. Pull request (PR) = "please look at my change before it goes into `main`". Review = read the "Files changed" tab. Merge = put the change into `main` (here it also publishes the site).
+- A draft PR cannot be merged until I click "Ready for review". Good for work that is not finished.
+- Formatting goes in its own commit first, so the real change stays small and easy to review.
+- Adding one menu link can break the header on tablets. Always test the widths between phone and computer too.
+- After a merge: `git switch main`, `git pull`, then `git branch -d add-testimonials`.
 
 **What I learned about MCP (lesson 37)**
 - Claude is the phone, MCP servers are the apps: each one gives Claude new tools. My claude.ai connectors (Gmail, Drive, Calendar...) are MCP servers too.
@@ -70,6 +79,7 @@ Last updated: 2026-12-16. Course: Level 3 (Claude Code power tools), prompts 26â
 
 ## Not finished
 
+- Testimonials (branch `add-testimonials`): ask clients for a real quote and permission to publish it, replace the samples, delete the "Sample" labels and their CSS rule, then merge.
 - Facebook share image (`images/share.png`) still shows the old design without my photo. Planned for after the course, then "Scrape Again" in the Facebook Sharing Debugger.
 - Google Search Console: sitemap showed "Couldn't fetch". Check again; use URL Inspection â†’ Request indexing if still stuck.
 - Practise pressing **Esc** in the terminal to stop Claude mid-task (lesson 27 was done in the desktop app).
@@ -84,7 +94,7 @@ Last updated: 2026-12-16. Course: Level 3 (Claude Code power tools), prompts 26â
 ## Next three steps
 
 1. ~~Start a new session and prompt 33~~ Done 2026-12-15. In that session Claude checked the **live** site at phone width (375px) in its browser: one card per row, page not wider than the screen, hamburger menu opens, light/dark switch works and is remembered after reload, no Console errors. (A real phone is still the final test, see step 2.)
-1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Prompts 35, 36 and 37 done too. Next: prompt 38 of the course.
+1b. ~~Try the skill and prompt 34~~ Done 2026-12-15. Prompts 35, 36, 37 and 38 done too. Next: prompt 39 of the course.
 2. Open the live portfolio on my real phone: light/dark switch (Menu â†’ "Switch to light mode", close and reopen the browser: it should stay light), hamburger menu, "you are here" bar, one card per row.
 3. In the terminal: try `/context`, `/model`, `/usage` and `/resume`, and practise Esc on a small change.
 
