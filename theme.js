@@ -2,8 +2,8 @@
 // This file is loaded in <head> WITHOUT "defer", so part 1 runs before the page is drawn.
 // style.css does the rest: [data-theme="light"] on <html> swaps all the color variables.
 
-const STORAGE_KEY = "theme";   // the name we save the visitor's choice under in localStorage
-const root = document.documentElement;   // the <html> element
+const STORAGE_KEY = "theme"; // the name we save the visitor's choice under in localStorage
+const root = document.documentElement; // the <html> element
 
 // Tell the CSS that JavaScript is running, so phones show the Menu button from the very first moment.
 // (Before, nav.js did this later and the page jumped up while loading.)
@@ -24,7 +24,7 @@ function getStartingTheme() {
   return "dark";
 }
 
-root.dataset.theme = getStartingTheme();   // writes data-theme="light" or "dark" on <html>
+root.dataset.theme = getStartingTheme(); // writes data-theme="light" or "dark" on <html>
 
 // ---------- 2. The switch button (after the page has loaded) ----------
 
@@ -39,19 +39,19 @@ document.addEventListener("DOMContentLoaded", () => {
     root.dataset.theme = theme;
     label.textContent = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
     // Phone browsers color their top bar with theme-color: keep it the same as the page
-    if (themeColor) themeColor.content = theme === "dark" ? "#0f172a" : "#f8fafc";
+    if (themeColor) themeColor.content = theme === "dark" ? "#151412" : "#faf8f5";
   }
 
   button.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     showTheme(next);
     try {
-      localStorage.setItem(STORAGE_KEY, next);   // remember it for the next visit
+      localStorage.setItem(STORAGE_KEY, next); // remember it for the next visit
     } catch {
       // Some private-browsing modes block localStorage. The switch still works for this visit.
     }
   });
 
   showTheme(root.dataset.theme);
-  item.hidden = false;   // JavaScript works, so show the switch
+  item.hidden = false; // JavaScript works, so show the switch
 });
