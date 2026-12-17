@@ -1,24 +1,28 @@
 /* ===== Colors, sizes and spacing we reuse everywhere (CSS variables) ===== */
 :root {
-  --bg: #0f172a;          /* dark navy background */
-  --bg-light: #1e293b;    /* slightly lighter, for cards */
-  --text: #e2e8f0;        /* main text */
-  --muted: #94a3b8;       /* softer gray text */
-  --accent: #38bdf8;      /* bright blue for highlights */
-  --accent-hover: #7dd3fc;        /* lighter blue: primary button hover */
-  --tag-text: #7dd3fc;            /* light blue: 9:1 contrast on the card */
-  --border: #334155;              /* thin borders around cards and screenshots */
-  --border-strong: #64748b;       /* input boxes and round buttons: 3:1 or more */
-  --border-control: #475569;      /* menu and theme buttons: 3:1 against the background */
-  --navbar-bg: rgba(15, 23, 42, 0.85);   /* see-through header on computers */
-  --overlay: rgba(15, 23, 42, 0.72);     /* dark layer behind the "+12" label */
-  --backdrop: rgba(2, 6, 23, 0.92);      /* behind the big screenshot (lightbox) */
-  --grid-line: rgba(148, 163, 184, 0.07); /* faint grid lines in the hero */
+  /* Palette idea (learned from studying a professional site, see design-study-notion.md):
+     a calm, warm neutral base + ONE accent color that is used only where it matters. */
+  --bg: #151412; /* warm near-black background */
+  --bg-light: #1f1d1a; /* slightly lighter, for cards */
+  --surface: #2a2723; /* soft fill for pills, tags and the "you are here" menu link */
+  --text: #f4f1ec; /* main text */
+  --muted: #b3ada3; /* softer text: 8:1 on the background */
+  --accent: #5eead4; /* teal: the one accent color */
+  --accent-hover: #99f6e4; /* lighter teal: primary button hover */
+  --tag-text: #99f6e4; /* light teal: high contrast on the card */
+  --border: #38342f; /* thin borders around cards and screenshots */
+  --border-strong: #8a8379; /* input boxes and buttons: 3:1 or more */
+  --border-control: #7a7369; /* menu and theme buttons: 3:1 against the background */
+  --navbar-bg: rgba(21, 20, 18, 0.85); /* see-through header on computers */
+  --overlay: rgba(21, 20, 18, 0.72); /* dark layer behind the "+12" label */
+  --backdrop: rgba(10, 9, 8, 0.94); /* behind the big screenshot (lightbox) */
+  --glow: rgba(94, 234, 212, 0.1); /* very soft teal light behind the hero photo */
   --shadow: rgba(0, 0, 0, 0.4);
-  --error: #fca5a5;               /* soft red, readable on the dark background */
+  --error: #fca5a5; /* soft red, readable on the dark background */
   --error-border: #f87171;
   --success: #86efac;
-  --radius: 12px;         /* rounded corners */
+  --radius: 16px; /* rounded corners: inputs, screenshots */
+  --radius-lg: 20px; /* bigger corners: cards */
 
   /* Tells the browser this page is dark, so scrollbars and form controls are dark too */
   color-scheme: dark;
@@ -31,41 +35,43 @@
   --header-height: 80px;
 
   /* Spacing scale (8px steps). Only use these values for margin, padding and gap. */
-  --space-1: 0.5rem;   /*  8px */
-  --space-2: 1rem;     /* 16px */
-  --space-3: 1.5rem;   /* 24px */
-  --space-4: 2rem;     /* 32px */
-  --space-5: 3rem;     /* 48px */
-  --space-6: 4rem;     /* 64px */
+  --space-1: 0.5rem; /*  8px */
+  --space-2: 1rem; /* 16px */
+  --space-3: 1.5rem; /* 24px */
+  --space-4: 2rem; /* 32px */
+  --space-5: 3rem; /* 48px */
+  --space-6: 4rem; /* 64px */
 
   /* Type scale: each step is about 1.25x bigger than the one before */
-  --text-sm: 1rem;         /* 16px: the smallest text on the site, still easy to read for older eyes */
-  --text-base: 1.0625rem;  /* 17px body text */
+  --text-sm: 1rem; /* 16px: the smallest text on the site, still easy to read for older eyes */
+  --text-base: 1.0625rem; /* 17px body text */
   --text-lg: 1.25rem;
   --text-xl: 1.6rem;
-  --text-2xl: 2.25rem;
+  --text-2xl: clamp(2rem, 5vw, 3rem); /* section headings: bigger on computers */
+  --text-hero: clamp(3rem, 8vw, 5.5rem); /* the big name in the hero: 48px on phones, 88px on computers */
 }
 
 /* ===== Light mode =====
    theme.js puts data-theme="light" on <html>. Only the color variables change;
    every rule below keeps working because it uses the variables.
-   Contrast checked on white: --text 17:1, --muted 7.6:1, --accent 5.9:1, --error 6.5:1, --success 5:1. */
+   Contrast on the warm paper background: --text 16:1, --muted 7:1, --accent 5.2:1, --error 6:1, --success 4.8:1. */
 :root[data-theme="light"] {
-  --bg: #f8fafc;
+  --bg: #faf8f5; /* warm "paper" white */
   --bg-light: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #0369a1;        /* darker blue: the bright one is too pale on white */
-  --accent-hover: #075985;
-  --tag-text: #075985;
-  --border: #e2e8f0;
-  --border-strong: #64748b;
-  --border-control: #64748b;
-  --navbar-bg: rgba(248, 250, 252, 0.85);
-  --overlay: rgba(248, 250, 252, 0.8);
-  --backdrop: rgba(248, 250, 252, 0.96);
-  --grid-line: rgba(15, 23, 42, 0.06);
-  --shadow: rgba(15, 23, 42, 0.12);
+  --surface: #f0ece5;
+  --text: #1c1a17;
+  --muted: #57534e;
+  --accent: #0f766e; /* deep teal: the bright one is too pale on paper */
+  --accent-hover: #115e59;
+  --tag-text: #115e59;
+  --border: #e4ded5;
+  --border-strong: #78716c;
+  --border-control: #78716c;
+  --navbar-bg: rgba(250, 248, 245, 0.85);
+  --overlay: rgba(250, 248, 245, 0.8);
+  --backdrop: rgba(250, 248, 245, 0.96);
+  --glow: rgba(15, 118, 110, 0.08);
+  --shadow: rgba(28, 26, 23, 0.12);
   --error: #b91c1c;
   --error-border: #dc2626;
   --success: #15803d;
@@ -81,7 +87,7 @@
 
 html {
   scroll-behavior: smooth; /* smooth scroll when clicking menu links */
-  -webkit-text-size-adjust: 100%;  /* stop phones from making text bigger on their own when turned sideways */
+  -webkit-text-size-adjust: 100%; /* stop phones from making text bigger on their own when turned sideways */
   text-size-adjust: 100%;
 }
 
@@ -101,14 +107,24 @@ html {
    so it only runs for people who did NOT ask for less motion.
    We move things with "translate" (not "transform"), so the card hover lift (transform) still works. */
 @keyframes rise-in {
-  from { opacity: 0; translate: 0 var(--space-2); }
-  to   { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 var(--space-2);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* The green dot "pings" 3 times when the page opens, then stays still */
 @keyframes ping {
-  from { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
-  to   { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  from {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -116,12 +132,24 @@ html {
   .hero > * {
     animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .hero > :nth-child(2) { animation-delay: 0.08s; }
-  .hero > :nth-child(3) { animation-delay: 0.16s; }
-  .hero > :nth-child(4) { animation-delay: 0.24s; }
-  .hero > :nth-child(5) { animation-delay: 0.32s; }
-  .hero > :nth-child(6) { animation-delay: 0.4s; }
-  .hero > :nth-child(7) { animation-delay: 0.48s; }
+  .hero > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .hero > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .hero > :nth-child(6) {
+    animation-delay: 0.4s;
+  }
+  .hero > :nth-child(7) {
+    animation-delay: 0.48s;
+  }
 
   .status-dot {
     animation: ping 1.5s ease-out 0.8s 3;
@@ -153,16 +181,23 @@ img {
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   font-size: var(--text-base);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   line-height: 1.2;
-  letter-spacing: -0.02em;  /* big text looks better slightly tighter */
+  letter-spacing: -0.02em; /* big text looks better slightly tighter */
 }
 
 a {
@@ -175,6 +210,11 @@ a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
   border-radius: 4px;
+}
+
+/* Pill-shaped links keep their round shape when they are focused, so the ring follows the pill */
+.button:focus-visible {
+  border-radius: 999px;
 }
 
 /* ===== Accessibility helpers ===== */
@@ -221,12 +261,12 @@ main:focus {
 
 /* ===== Navigation bar ===== */
 .navbar {
-  position: sticky;   /* stays at the top when you scroll */
+  position: sticky; /* stays at the top when you scroll */
   top: 0;
   background: var(--navbar-bg);
-  backdrop-filter: blur(10px);   /* blurs the text behind, so the menu stays readable */
+  backdrop-filter: blur(10px); /* blurs the text behind, so the menu stays readable */
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--bg-light);
+  border-bottom: 1px solid var(--border);
   z-index: 10;
 }
 
@@ -240,7 +280,9 @@ section[id] {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: calc(var(--header-height) - 1px);   /* the header's height comes from the variable (minus the 1px bottom border) */
+  min-height: calc(
+    var(--header-height) - 1px
+  ); /* the header's height comes from the variable (minus the 1px bottom border) */
 }
 
 /* Logo: blue "E" badge + name. Bigger than before, so it reads like a brand. */
@@ -260,7 +302,6 @@ section[id] {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 0 18px rgba(56, 189, 248, 0.25);
 }
 
 .logo-last {
@@ -279,7 +320,7 @@ section[id] {
 .navbar nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;        /* big enough for a thumb to tap (Google suggests 48px) */
+  min-height: 48px; /* big enough for a thumb to tap (Google suggests 48px) */
   padding: 0 var(--space-1);
   color: var(--muted);
   font-size: var(--text-sm);
@@ -306,6 +347,33 @@ section[id] {
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
+/* Computers: menu links are soft pills. "You are here" = a filled pill + bolder text,
+   so it is not shown by color alone (WCAG). Phones keep the drop-down panel styles further down. */
+@media (min-width: 701px) {
+  .navbar nav a {
+    padding: 0 var(--space-2);
+    border-radius: 999px;
+  }
+
+  .navbar nav a[aria-current="true"] {
+    color: var(--text);
+    font-weight: 700;
+    background: var(--surface);
+    box-shadow: none;
+  }
+
+  .navbar nav a:focus-visible {
+    border-radius: 999px;
+  }
+}
+
+@media (hover: hover) and (min-width: 701px) {
+  .navbar nav a:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+}
+
 /* ===== Light / dark switch (last item of the menu) =====
    Computers: a round 48px icon button at the end of the menu row.
    Phones: a full-width row with words at the bottom of the hamburger panel (see the 700px block).
@@ -330,9 +398,15 @@ section[id] {
 }
 
 /* Show the sun in dark mode (click = go light), the moon in light mode (click = go dark) */
-.theme-icon-moon { display: none; }
-[data-theme="light"] .theme-icon-sun { display: none; }
-[data-theme="light"] .theme-icon-moon { display: block; }
+.theme-icon-moon {
+  display: none;
+}
+[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+[data-theme="light"] .theme-icon-moon {
+  display: block;
+}
 
 .theme-toggle:focus-visible {
   outline: 3px solid var(--accent);
@@ -359,63 +433,62 @@ section[id] {
 }
 
 /* ===== Hero (big intro) ===== */
+/* The message is on the left and my photo on the right (computers). On phones: one column, photo first.
+   The side padding is worked out so the hero's edges line up with the navbar and the sections (design rule 2). */
 .hero {
-  min-height: 70vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: var(--space-6) var(--space-4);
+  min-height: 78vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: start;
+  padding: var(--space-6) max(var(--space-4), calc((100% - var(--content-width)) / 2 + var(--space-4)));
   position: relative;
-  isolation: isolate;   /* keeps the glow and grid (z-index -1) behind the text, but inside the hero */
+  isolation: isolate; /* keeps the glow (z-index -1) behind the text, but inside the hero */
   overflow: hidden;
 }
 
-/* Faint grid lines behind the hero, fading out towards the edges.
-   Made with gradients only (no image file, no blur), so it is light even on cheap phones. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: var(--space-5) var(--space-5);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
-  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+@media (min-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-6);
+  }
+
+  .hero > * {
+    grid-column: 1;
+  }
+
+  .hero > .hero-photo {
+    grid-column: 2;
+    grid-row: 1 / span 7; /* the photo stays on the right, next to all the text */
+    align-self: center;
+  }
 }
 
-/* Soft blue and violet "light" glowing behind the name */
+/* One very soft teal light behind the photo. A single gradient: light even on cheap phones. */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(40% 45% at 35% 40%, rgba(56, 189, 248, 0.16), transparent 70%),
-    radial-gradient(35% 40% at 65% 55%, rgba(129, 140, 248, 0.13), transparent 70%);
+  background: radial-gradient(45% 60% at 80% 45%, var(--glow), transparent 70%);
 }
 
-/* My photo: a circle with a blue ring and a soft glow, matching the accent color */
+/* My photo: a rounded square with a thin line. No glow: the photo is the star, not the effects. */
 .hero-photo {
-  width: 144px;
-  height: 144px;
-  border-radius: 50%;
+  width: 160px;
+  height: 160px;
+  border-radius: var(--space-4);
   object-fit: cover;
-  border: 3px solid var(--accent);
-  box-shadow:
-    0 0 0 6px rgba(56, 189, 248, 0.15),
-    0 0 48px rgba(56, 189, 248, 0.3);
+  border: 1px solid var(--border);
   margin-bottom: var(--space-3);
-  background: var(--bg-light);   /* shows while the photo is loading */
+  background: var(--bg-light); /* shows while the photo is loading */
 }
 
-@media (max-width: 700px) {
+@media (min-width: 800px) {
   .hero-photo {
-    width: 112px;
-    height: 112px;
+    width: 240px;
+    height: 240px;
+    margin-bottom: 0;
   }
 }
 
@@ -428,8 +501,8 @@ section[id] {
   margin-bottom: var(--space-3);
   font-size: var(--text-sm);
   color: var(--text);
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 999px;
 }
 
@@ -437,23 +510,12 @@ section[id] {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #4ade80;   /* green = available */
+  background: #4ade80; /* green = available */
 }
 
-/* The name fades from white to the accent blue. Both ends pass contrast easily on the dark navy. */
+/* The name is plain, strong text: no gradient. (The class name stays, so index.html does not change.) */
 .gradient-text {
-  background: linear-gradient(90deg, var(--text) 10%, var(--accent) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Windows High Contrast mode: show plain text instead of the gradient */
-@media (forced-colors: active) {
-  .gradient-text {
-    background: none;
-    color: CanvasText;
-  }
+  color: var(--text);
 }
 
 .hero-hello {
@@ -463,9 +525,11 @@ section[id] {
 }
 
 .hero h1 {
-  font-size: clamp(2.75rem, 8vw, 4.5rem); /* grows with screen size */
-  font-weight: 800;
-  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--text-hero); /* big and confident: grows with the screen */
+  font-weight: 700;
+  line-height: 1.02; /* tight lines make a big heading look solid */
+  letter-spacing: -0.035em;
+  margin: var(--space-1) 0 var(--space-3);
 }
 
 .hero-role {
@@ -478,47 +542,53 @@ section[id] {
 .hero-tagline {
   color: var(--muted);
   font-size: var(--text-lg);
-  max-width: 34rem;   /* short lines are easier to read */
+  max-width: 34rem; /* short lines are easier to read */
   margin-bottom: var(--space-4);
 }
 
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--space-2);
 }
 
-/* ===== Button ===== */
+/* ===== Button =====
+   Pill shape. The ranking is clear: ONE filled primary button, and the others are quiet outlines. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;        /* easy to tap with a thumb */
+  min-height: 48px; /* easy to tap with a thumb */
   padding: 0.75rem var(--space-4);
-  border: 2px solid var(--accent);
-  border-radius: var(--radius);
-  color: var(--accent);
+  border: 2px solid var(--border-strong); /* 3:1 or more against the background */
+  border-radius: 999px;
+  color: var(--text);
   font-weight: 600;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
 }
 
 /* Primary button: filled, for the ONE most important action */
 .button-primary {
   background: var(--accent);
+  border-color: var(--accent);
   color: var(--bg);
 }
 
 /* Button hover only with a real mouse, so it doesn't get stuck after a tap on phones */
 @media (hover: hover) {
   .button:hover {
-    background: var(--accent);
-    color: var(--bg);
+    background: var(--surface);
+    border-color: var(--text);
   }
 
   .button-primary:hover {
     background: var(--accent-hover);
     border-color: var(--accent-hover);
+    color: var(--bg);
   }
 }
 
@@ -526,27 +596,20 @@ section[id] {
 .section {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4);  /* 48px top and bottom = 96px between sections */
+  padding: var(--space-6) var(--space-4); /* 64px top and bottom = 128px between sections: space IS the hierarchy */
 }
 
 .section h2 {
   font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   margin-bottom: var(--space-4);
-}
-
-.section h2::after {          /* small blue line under each heading */
-  content: "";
-  display: block;
-  width: 60px;
-  height: 4px;
-  margin-top: var(--space-1);
-  background: var(--accent);
-  border-radius: 2px;
 }
 
 .section p {
   color: var(--muted);
-  max-width: 65ch;   /* about 65 characters per line: easy to read */
+  max-width: 65ch; /* about 65 characters per line: easy to read */
   margin-bottom: var(--space-3);
 }
 
@@ -559,10 +622,10 @@ section[id] {
 }
 
 .skills li {
-  background: var(--bg);
+  background: var(--surface);
   font-size: var(--text-sm);
   padding: var(--space-1) var(--space-2);
-  border-radius: 999px;   /* pill shape */
+  border-radius: 999px; /* pill shape */
 }
 
 /* Skill groups: 1 column on phones, 2 x 2 from tablets up
@@ -573,17 +636,19 @@ section[id] {
 }
 
 @media (min-width: 560px) {
-  .skill-groups { grid-template-columns: repeat(2, 1fr); }
+  .skill-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .skill-groups .skills li {
-  white-space: nowrap;   /* never break "Responsive design" in the middle of the pill */
+  white-space: nowrap; /* never break "Responsive design" in the middle of the pill */
 }
 
 .skill-group {
   background: var(--bg-light);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   padding: var(--space-3);
 }
 
@@ -611,30 +676,32 @@ section[id] {
 .tags li {
   font-size: var(--text-sm);
   line-height: 1.5;
-  padding: 0 var(--space-1);
+  padding: 0 var(--space-2);
   color: var(--tag-text);
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
 }
 
 /* ===== Project cards ===== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* two wide cards per row */
+  grid-template-columns: repeat(2, 1fr); /* two wide cards per row */
   gap: var(--space-3);
 }
 
 .card {
   background: var(--bg-light);
   padding: var(--space-4);
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-  transition: transform 0.2s, border-color 0.2s;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
 }
 
 .card-wide {
-  grid-column: 1 / -1;   /* this card stretches across both columns */
+  grid-column: 1 / -1; /* this card stretches across both columns */
 }
 
 /* ===== Bento grid: featured projects are big =====
@@ -647,14 +714,14 @@ section[id] {
 @media (min-width: 900px) {
   .card-featured {
     display: grid;
-    grid-template-columns: 5fr 4fr;   /* text column wide enough for about 50 letters per line */
+    grid-template-columns: 5fr 4fr; /* text column wide enough for about 50 letters per line */
     column-gap: var(--space-4);
     align-content: start;
   }
 
   .card-featured > .gallery {
     grid-column: 1;
-    grid-row: 1 / span 8;   /* stays on the left, next to all the text */
+    grid-row: 1 / span 8; /* stays on the left, next to all the text */
     margin-bottom: 0;
     align-self: start;
   }
@@ -672,7 +739,7 @@ section[id] {
 /* Only on devices with a real mouse. On phones, "hover" gets stuck after a tap. */
 @media (hover: hover) {
   .card:hover {
-    transform: translateY(-4px);   /* lifts up a little */
+    transform: translateY(-4px); /* lifts up a little */
     border-color: var(--accent);
   }
 }
@@ -688,24 +755,24 @@ section[id] {
 
 .gallery-item {
   display: block;
-  aspect-ratio: 16 / 10;        /* all thumbnails the same shape, whatever the screenshot size */
+  aspect-ratio: 16 / 10; /* all thumbnails the same shape, whatever the screenshot size */
   overflow: hidden;
   border-radius: calc(var(--radius) - 4px);
   border: 1px solid var(--border);
-  background: var(--bg);        /* shows while the image is still loading */
+  background: var(--bg); /* shows while the image is still loading */
   cursor: zoom-in;
 }
 
 .gallery-item:first-child {
-  grid-column: 1 / -1;          /* the first screenshot spans the whole row */
+  grid-column: 1 / -1; /* the first screenshot spans the whole row */
   aspect-ratio: auto;
 }
 
 .gallery-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;            /* fill the thumbnail box, cut the edges if needed */
-  object-position: top left;    /* keep the top-left of the screen: menus and titles live there */
+  object-fit: cover; /* fill the thumbnail box, cut the edges if needed */
+  object-position: top left; /* keep the top-left of the screen: menus and titles live there */
 }
 
 /* Show only 1 big + 3 thumbnails (one full row) in the card; the rest are seen in the lightbox */
@@ -756,7 +823,7 @@ section[id] {
   color: var(--text);
   max-width: 100vw;
   max-height: 100vh;
-  overflow: auto;   /* lets people scroll when the screenshot is taller than the screen */
+  overflow: auto; /* lets people scroll when the screenshot is taller than the screen */
 }
 
 .lightbox::backdrop {
@@ -801,7 +868,7 @@ html:has(.lightbox[open]) {
 
 .lightbox-btn {
   position: fixed;
-  width: 48px;                 /* tap target */
+  width: 48px; /* tap target */
   height: 48px;
   display: grid;
   place-items: center;
@@ -827,9 +894,20 @@ html:has(.lightbox[open]) {
   }
 }
 
-.lightbox-close { top: var(--space-2); right: var(--space-2); }
-.lightbox-prev  { left: var(--space-2);  top: 50%; transform: translateY(-50%); }
-.lightbox-next  { right: var(--space-2); top: 50%; transform: translateY(-50%); }
+.lightbox-close {
+  top: var(--space-2);
+  right: var(--space-2);
+}
+.lightbox-prev {
+  left: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox-next {
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+}
 
 /* Only one screenshot: no previous/next buttons */
 .lightbox.is-single .lightbox-prev,
@@ -856,8 +934,12 @@ html:has(.lightbox[open]) {
     transform: none;
   }
 
-  .lightbox-prev { left: calc(50% - 64px); }
-  .lightbox-next { right: calc(50% - 64px); }
+  .lightbox-prev {
+    left: calc(50% - 64px);
+  }
+  .lightbox-next {
+    right: calc(50% - 64px);
+  }
 }
 
 /* Low screens and people who zoom in: keep the screenshot as wide as possible and scroll,
@@ -868,7 +950,7 @@ html:has(.lightbox[open]) {
   }
 
   .lightbox-figure {
-    padding-bottom: 6rem;   /* room for the previous/next buttons */
+    padding-bottom: 6rem; /* room for the previous/next buttons */
   }
 }
 
@@ -892,8 +974,8 @@ html:has(.lightbox[open]) {
 /* ===== Contact ===== */
 .contact-card {
   background: var(--bg-light);
-  border-radius: var(--radius);
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: var(--space-5) var(--space-4);
 }
 
@@ -930,10 +1012,10 @@ html:has(.lightbox[open]) {
 .field input,
 .field textarea {
   width: 100%;
-  min-height: 48px;          /* easy to tap */
+  min-height: 48px; /* easy to tap */
   padding: 0.75rem var(--space-2);
-  font: inherit;             /* inputs don't use the page font by default */
-  font-size: 1rem;           /* 16px or more: stops iPhones from zooming in on tap */
+  font: inherit; /* inputs don't use the page font by default */
+  font-size: 1rem; /* 16px or more: stops iPhones from zooming in on tap */
   color: var(--text);
   background: var(--bg);
   border: 2px solid var(--border-strong); /* 3:1 contrast or more, so people with weak eyesight can see the box edges */
@@ -983,8 +1065,12 @@ html:has(.lightbox[open]) {
   font-weight: 600;
 }
 
-.section .form-status.is-success { color: var(--success); }
-.section .form-status.is-error   { color: var(--error); }
+.section .form-status.is-success {
+  color: var(--success);
+}
+.section .form-status.is-error {
+  color: var(--error);
+}
 
 /* Hidden from people, but still in the form for spam bots to fall into */
 .honeypot {
@@ -1002,7 +1088,7 @@ html:has(.lightbox[open]) {
   padding: var(--space-4);
   color: var(--muted);
   font-size: var(--text-sm);
-  border-top: 1px solid var(--bg-light);
+  border-top: 1px solid var(--border);
 }
 
 /* ===== Small screens (phones) ===== */
@@ -1014,8 +1100,8 @@ html:has(.lightbox[open]) {
   }
 
   .section {
-    padding-top: var(--space-4);
-    padding-bottom: var(--space-4);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
   }
 
   /* Blur is slow on cheap phones and makes scrolling jumpy. Use a solid color instead. */
@@ -1026,7 +1112,7 @@ html:has(.lightbox[open]) {
   }
 
   :root {
-    --header-height: 64px;   /* shorter header on phones; scroll-margin-top follows automatically */
+    --header-height: 64px; /* shorter header on phones; scroll-margin-top follows automatically */
   }
 
   .navbar-inner {
@@ -1065,7 +1151,7 @@ html:has(.lightbox[open]) {
     font-weight: 600;
     color: var(--text);
     background: var(--bg-light);
-    border: 1px solid var(--border-control);   /* 3:1 against the background */
+    border: 1px solid var(--border-control); /* 3:1 against the background */
     border-radius: 10px;
     cursor: pointer;
   }
@@ -1079,7 +1165,9 @@ html:has(.lightbox[open]) {
     height: 2px;
     background: currentColor;
     border-radius: 2px;
-    transition: transform 0.2s, background-color 0.2s;
+    transition:
+      transform 0.2s,
+      background-color 0.2s;
   }
 
   .menu-icon {
@@ -1093,13 +1181,23 @@ html:has(.lightbox[open]) {
     left: 0;
   }
 
-  .menu-icon::before { top: -6px; }
-  .menu-icon::after { top: 6px; }
+  .menu-icon::before {
+    top: -6px;
+  }
+  .menu-icon::after {
+    top: 6px;
+  }
 
   /* Open: the three lines turn into an X */
-  .menu-open .menu-icon { background: transparent; }
-  .menu-open .menu-icon::before { transform: translateY(6px) rotate(45deg); }
-  .menu-open .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+  .menu-open .menu-icon {
+    background: transparent;
+  }
+  .menu-open .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .menu-open .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
 
   /* The links drop down as a panel under the header */
   .has-js .menu-links {
@@ -1179,7 +1277,7 @@ html:has(.lightbox[open]) {
   }
 
   .logo {
-    white-space: nowrap;   /* keep the name on one line */
+    white-space: nowrap; /* keep the name on one line */
   }
 }
 
@@ -1193,7 +1291,7 @@ html:has(.lightbox[open]) {
 /* Phones (continued): hero, buttons and project cards */
 @media (max-width: 700px) {
   .hero {
-    min-height: auto;   /* don't force a tall empty hero on short phone screens */
+    min-height: auto; /* don't force a tall empty hero on short phone screens */
     padding: var(--space-5) var(--space-3);
   }
 
@@ -1212,7 +1310,7 @@ html:has(.lightbox[open]) {
   }
 
   .cards {
-    grid-template-columns: 1fr;   /* one card per row on phones */
+    grid-template-columns: 1fr; /* one card per row on phones */
   }
 
   .card,
@@ -1222,4 +1320,6 @@ html:has(.lightbox[open]) {
 }
 
 /* Small tablets: the name may take two lines beside the longer menu, so keep the lines close */
-.logo-text { line-height: 1.15; }
+.logo-text {
+  line-height: 1.15;
+}
