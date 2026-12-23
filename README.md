@@ -8,7 +8,9 @@ This repository showcases my software development projects, websites, and practi
 
 ### 1. WaterFlow – Water Refilling Station Management System
 A business management system designed to help water refilling stations manage sales, payments, inventory, customers, deliveries, expenses, and financial reports.
+### WaterFlow Screenshot
 
+![WaterFlow Dashboard](screenshots/waterflow-dashboard.png)
 ### 2. Pickleball Club Management System
 A management application designed for pickleball facilities, including court management, player records, queue management, sessions, payments, and online booking development.
 
