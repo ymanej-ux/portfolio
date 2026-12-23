@@ -18,6 +18,8 @@ A management application designed for pickleball facilities, including court man
 
 ### 3. Pharmacy POS System
 A Point-of-Sale application developed using Visual FoxPro 9, designed to support pharmacy sales and medicine inventory management.
+### Pharmacy POS Screenshot
+<img width="1841" height="936" alt="pos" src="https://github.com/user-attachments/assets/6a6afbe8-f610-43ee-bb38-1f7313a613b8" />
 
 ### 4. CE Empanada Website
 A business website I developed to showcase our empanada products and help customers discover our business.
