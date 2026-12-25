@@ -146,3 +146,44 @@ footer { margin-top: 80px; padding: 32px 0; font-size: 0.9rem; color: #e8e4da; b
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Extra design: green highlights band and FAQ */
+.band { color: #fff; background: var(--green); }
+.highlights { display: grid; gap: 24px; margin-top: 0; margin-bottom: 0; padding-top: 40px; padding-bottom: 40px; list-style: none; }
+.highlights strong { display: block; font-family: Georgia, serif; font-size: 1.6rem; font-weight: 400; color: var(--gold); }
+
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { min-height: 56px; padding: 14px 0; font-family: Georgia, serif; font-size: 1.2rem; cursor: pointer; }
+details p { margin: 0 0 16px; color: var(--muted); }
+
+.tour img { transition: filter 0.4s, box-shadow 0.4s; }
+.button { transition: transform 0.25s, box-shadow 0.25s; }
+
+@media (min-width: 760px) { .highlights { grid-template-columns: repeat(3, 1fr); } }
+
+@media (hover: hover) {
+  .button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(8, 24, 19, 0.25); }
+  .tour img:hover { filter: saturate(1.2); box-shadow: 0 18px 40px rgba(8, 24, 19, 0.25); }
+}
+
+/* Animations run only for people who have not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  /* The welcome words rise in, one after another */
+  .hero .wrap > * { animation: rise 0.9s ease-out both; }
+  .hero h1 { animation-delay: 0.15s; }
+  .hero .intro { animation-delay: 0.3s; }
+  .hero .button { animation-delay: 0.45s; }
+
+  /* Parts of the page rise in as you scroll to them (older browsers just show them) */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+
+  details[open] p { animation: rise 0.35s ease-out both; }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: 0 0; }
+}
