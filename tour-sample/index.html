@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bohol Biyahe Tours (Sample Website)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#tours">Skip to main content</a>
+  <p class="sample-note">Sample website. This tour company is not real, and its prices are made up.</p>
+
+  <header class="topbar">
+    <a class="brand" href="#top">Bohol <span>Biyahe</span></a>
+    <a class="button small" href="#book">Get a quote</a>
+  </header>
+
+  <!-- Welcome area: the hills are drawn with code (SVG), not a photo -->
+  <div class="hero" id="top">
+    <div class="hero-text">
+      <p class="eyebrow">Private day tours in Bohol</p>
+      <h1>See Bohol at your own pace</h1>
+      <p>Your own van, your own driver, and no strangers in the back seat.</p>
+      <a class="button" href="#tours">Choose a tour</a>
+    </div>
+    <svg class="hills" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="520" cy="50" r="32" fill="#f6c453"/>
+      <path fill="#3f8a5f" d="M0 200V130Q60 40 120 130Q190 20 270 135Q330 60 390 135Q470 30 550 140Q620 70 690 135Q750 80 800 130V200Z"/>
+      <path fill="#1f4d3a" d="M0 200V170Q90 90 180 175Q260 110 340 175Q440 85 540 178Q640 115 720 175Q760 140 800 165V200Z"/>
+    </svg>
+  </div>
+
+  <main>
+    <section id="tours">
+      <h2>Our day tours</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="art countryside" aria-hidden="true">⛰️</div>
+          <h3>Countryside Classic</h3>
+          <p>Chocolate Hills, tarsiers and a lunch cruise on the Loboc River.</p>
+          <p class="price">₱2,800 <span>per van (sample)</span></p>
+        </article>
+        <article class="card">
+          <div class="art island" aria-hidden="true">🐬</div>
+          <h3>Island Hopping</h3>
+          <p>Dolphin watching, snorkeling at Balicasag and a stop at Virgin Island.</p>
+          <p class="price">₱3,500 <span>per boat (sample)</span></p>
+        </article>
+        <article class="card">
+          <div class="art heritage" aria-hidden="true">⛪</div>
+          <h3>Old Town Walk</h3>
+          <p>Baclayon Church, its museum and stories from the old town.</p>
+          <p class="price">₱1,200 <span>per group (sample)</span></p>
+        </article>
+      </div>
+      <p class="hint">Entrance fees and meals are not included.</p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Pick a tour</strong> and a date.</li>
+        <li><strong>We confirm</strong> the van or boat by message.</li>
+        <li><strong>We pick you up</strong> at your hotel.</li>
+      </ol>
+    </section>
+
+    <section id="book">
+      <h2>Get a quote</h2>
+      <form id="quote-form">
+        <label>Tour
+          <select id="tour">
+            <option value="2800">Countryside Classic</option>
+            <option value="3500">Island Hopping</option>
+            <option value="1200">Old Town Walk</option>
+          </select>
+        </label>
+        <label>Date <input type="date" id="date" required></label>
+        <label>People <input type="number" id="people" min="1" max="10" value="2" required></label>
+        <button class="button" type="submit">Show the price</button>
+        <p id="result" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Bohol Biyahe Tours · Sample website for demonstration · Phone: 0900 000 0000 (sample)</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
