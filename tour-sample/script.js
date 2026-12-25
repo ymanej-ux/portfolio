@@ -19,3 +19,12 @@ form.addEventListener('submit', (event) => {
     `About ₱${share.toLocaleString('en-PH')} per person.\n` +
     'This is a sample, so no message is sent.';
 });
+
+// Stop and restart the welcome slideshow
+const pause = document.querySelector('#pause');
+
+pause.addEventListener('click', () => {
+  const paused = document.querySelector('.hero').classList.toggle('paused');
+  pause.setAttribute('aria-pressed', String(paused));
+  pause.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+});
