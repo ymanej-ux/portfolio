@@ -1323,3 +1323,52 @@ html:has(.lightbox[open]) {
 .logo-text {
   line-height: 1.15;
 }
+
+/* ===== Case studies page (case-studies.html) ===== */
+.text-link,
+.case a:not(.button) {
+  text-decoration: underline;
+}
+
+.case {
+  margin-top: var(--space-5);
+}
+
+/* No lift on hover: these cards are long pages to read, not buttons */
+.case:hover {
+  transform: none;
+}
+
+.case h3 {
+  margin-top: var(--space-3);
+}
+
+.case-label {
+  font-weight: 700;
+}
+
+.case-result {
+  padding-left: 1.2em;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+.case-shots {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.case-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 700px) {
+  .case-shots {
+    grid-template-columns: 1fr 1fr;
+  }
+}
