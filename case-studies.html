@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com https://web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; form-action https://api.web3forms.com https://web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"
     />
     <link rel="icon" href="favicon.ico?v=2" sizes="48x48" />
     <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
@@ -167,5 +167,7 @@
       <p>&copy; 2026 Emmanuel</p>
     </footer>
     <script src="nav.js?v=3" defer></script>
+    <!-- Cloudflare Web Analytics: counts visits, no cookies -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e919184648b541ce943e8bb0b2332802"}'></script>
   </body>
 </html>
