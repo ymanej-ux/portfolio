@@ -7,7 +7,7 @@ const caption = lightbox.querySelector(".lightbox-caption");
 const counter = lightbox.querySelector(".lightbox-count");
 
 let current = []; // the screenshots of the project that is open
-let index = 0;    // which one is showing
+let index = 0; // which one is showing
 let opener = null; // the thumbnail that was clicked, to give focus back on close
 
 function show(i) {
@@ -67,11 +67,15 @@ lightbox.addEventListener("click", (event) => {
 
 // Swipe left / right on phones
 let touchStartX = null;
-lightbox.addEventListener("touchstart", (event) => {
-  // Two fingers, or already zoomed in: the visitor is zooming or looking around, not swiping
-  const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
-  touchStartX = event.touches.length === 1 && !zoomed ? event.touches[0].clientX : null;
-}, { passive: true });
+lightbox.addEventListener(
+  "touchstart",
+  (event) => {
+    // Two fingers, or already zoomed in: the visitor is zooming or looking around, not swiping
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+    touchStartX = event.touches.length === 1 && !zoomed ? event.touches[0].clientX : null;
+  },
+  { passive: true },
+);
 lightbox.addEventListener("touchend", (event) => {
   if (touchStartX === null || current.length < 2) return;
   const distance = event.changedTouches[0].clientX - touchStartX;
