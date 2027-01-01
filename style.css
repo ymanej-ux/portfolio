@@ -30,7 +30,7 @@
   /* Content width: navbar and sections share this, so their edges line up */
   --content-width: 960px;
 
-  /* Height of the sticky header. Used by the header AND by scroll-margin-top,
+  /* Height of the sticky header. Used by the header AND by scroll-padding-top,
      so the two can never disagree. (Changed to 64px on phones, see the 700px media query.) */
   --header-height: 80px;
 
@@ -87,6 +87,8 @@
 
 html {
   scroll-behavior: smooth; /* smooth scroll when clicking menu links */
+  /* Keep anything the browser scrolls to (menu links AND Tab focus) below the sticky header */
+  scroll-padding-top: calc(var(--header-height) + var(--space-2));
   -webkit-text-size-adjust: 100%; /* stop phones from making text bigger on their own when turned sideways */
   text-size-adjust: 100%;
 }
@@ -268,12 +270,6 @@ main:focus {
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   z-index: 10;
-}
-
-/* When you click a menu link, stop the heading BELOW the sticky navbar, not under it,
-   with a little breathing room (the header height + 16px) */
-section[id] {
-  scroll-margin-top: calc(var(--header-height) + var(--space-2));
 }
 
 .navbar-inner {
@@ -1112,7 +1108,7 @@ html:has(.lightbox[open]) {
   }
 
   :root {
-    --header-height: 64px; /* shorter header on phones; scroll-margin-top follows automatically */
+    --header-height: 64px; /* shorter header on phones; scroll-padding-top follows automatically */
   }
 
   .navbar-inner {
