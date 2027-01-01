@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Same Content-Security-Policy as the other pages -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; form-action https://api.web3forms.com https://web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"
+    />
+    <!-- GitHub Pages shows this file for any wrong address, even a nested one like /portfolio/abc/xyz.
+       So every path below starts with /portfolio/ (a relative path like style.css would break). -->
+    <link rel="icon" href="/portfolio/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/portfolio/favicon.svg?v=2" type="image/svg+xml" />
+    <title>Page not found | Emmanuel Estorba</title>
+    <meta name="theme-color" content="#151412" />
+    <!-- noindex: a 404 page should not appear on Google -->
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/portfolio/style.css?v=20" />
+    <script src="/portfolio/theme.js?v=4"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="/portfolio/" class="logo">
+          <img class="logo-mark" src="/portfolio/favicon.svg?v=2" alt="" width="40" height="40" />
+          <span class="logo-text">Emmanuel <span class="logo-last">Estorba</span></span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="section">
+        <h1>Page not found</h1>
+        <p>Sorry, this page does not exist. The link may be old or have a typing mistake.</p>
+        <div class="hero-buttons">
+          <a href="/portfolio/" class="button button-primary">Go to the home page</a>
+          <a href="/portfolio/case-studies.html" class="button">Read the case studies</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Emmanuel</p>
+    </footer>
+  </body>
+</html>
