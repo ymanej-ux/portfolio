@@ -14,8 +14,13 @@ root.classList.add("has-js");
 // Returns "light" or "dark".
 function getStartingTheme() {
   // Question 1: did this visitor already choose? (saved in localStorage by the switch)
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved === "light" || saved === "dark") return saved;
+  // (try/catch: some browsers block localStorage and throw an error, which would stop this whole file)
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Blocked: skip to the next question
+  }
 
   // Question 2: is their phone or computer set to light mode?
   if (window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
